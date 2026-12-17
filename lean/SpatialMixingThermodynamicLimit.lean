@@ -390,6 +390,57 @@ theorem thermodynamic_limit_boundary_uniqueness {R : Type} [Lean.Grind.Field R] 
     grind
   exact Std.IsPreorder.le_trans _ _ _ (hΔ N) hC_le
 
+/-- Helper: every rational number `x : Rat` is strictly bounded above by
+`natR (x.num.toNat + 1)` (Archimedean property of `Rat` without Mathlib). -/
+theorem rat_lt_natR_succ (x : Rat) : x < natR (x.num.toNat + 1) := by
+  have hnat : ∀ k : Nat, (natR k : Rat) = (k : Rat) := by
+    intro k
+    induction k with
+    | zero => simp only [natR]; rfl
+    | succ j ih => simp only [natR, ih]; grind
+  rw [hnat, Rat.lt_iff]
+  have hden : 1 ≤ x.den := x.den_pos
+  have hcast_num : (((x.num.toNat + 1 : Nat) : Rat)).num = ((x.num.toNat + 1 : Nat) : Int) := rfl
+  have hcast_den : (((x.num.toNat + 1 : Nat) : Rat)).den = 1 := rfl
+  rw [hcast_num, hcast_den]
+  have hpos : (0 : Int) ≤ ((x.num.toNat + 1 : Nat) : Int) := by omega
+  have hm : ((x.num.toNat + 1 : Nat) : Int) * 1 ≤ ((x.num.toNat + 1 : Nat) : Int) * (x.den : Int) :=
+    Int.mul_le_mul_of_nonneg_left (by omega) hpos
+  omega
+
+/-- **Theorem 2.14 (`thermodynamic_limit_boundary_uniqueness_rat`).**
+Unconditional Archimedean boundary uniqueness over `Rat`: if `r > 1`, `C >= 0`,
+`Δ >= 0`, and `Δ <= C / r^N` for all `N : Nat`, then `Δ = 0`. -/
+theorem thermodynamic_limit_boundary_uniqueness_rat
+    {C r Δ : Rat} (hC : 0 ≤ C) (hr : 1 < r) (hΔ0 : 0 ≤ Δ)
+    (hΔ : ∀ N : Nat, Δ ≤ C / powR r N) :
+    Δ = 0 := by
+  by_cases hzero : Δ = 0
+  · exact hzero
+  · have hpos : (0 : Rat) < Δ := by grind
+    have hr1 : (0 : Rat) < r - 1 := by grind
+    have hden_pos : (0 : Rat) < Δ * (r - 1) := Lean.Grind.OrderedRing.mul_pos hpos hr1
+    let N : Nat := (C / (Δ * (r - 1))).num.toNat + 1
+    have hN : C / (Δ * (r - 1)) < natR N := rat_lt_natR_succ (C / (Δ * (r - 1)))
+    have hbound := thermodynamic_limit_boundary_uniqueness hC hr hΔ N
+    clear hΔ
+    have h1pos : (0 : Rat) < 1 + natR N * (r - 1) := by
+      have := Lean.Grind.OrderedRing.mul_nonneg (natR_nonneg (R := Rat) N) (show (0 : Rat) ≤ r - 1 by grind)
+      grind
+    have hne1 : 1 + natR N * (r - 1) ≠ 0 := by grind
+    have hne2 : Δ * (r - 1) ≠ 0 := by grind
+    have hmul1 : Δ * (1 + natR N * (r - 1)) ≤ C := by
+      have hm := mul_le_mul_right_nonneg hbound (show (0 : Rat) ≤ 1 + natR N * (r - 1) by grind)
+      have hs : C / (1 + natR N * (r - 1)) * (1 + natR N * (r - 1)) = C := by grind
+      rw [hs] at hm
+      exact hm
+    have hmul2 : C < natR N * (Δ * (r - 1)) := by
+      have hm := Lean.Grind.OrderedRing.mul_pos (show (0 : Rat) < natR N - C / (Δ * (r - 1)) by grind) hden_pos
+      have hs : (natR N - C / (Δ * (r - 1))) * (Δ * (r - 1)) = natR N * (Δ * (r - 1)) - C := by grind
+      rw [hs] at hm
+      grind
+    grind
+
 /-- **Theorem 2.11 (`ssm_connected_covariance_decay`).**
 Exponential decay of connected correlations from SSM: if `p` is a probability
 distribution on `Fin m` (`p >= 0, ∑ p = 1`), `h_cond(y) = E[f | Y = y]` varies

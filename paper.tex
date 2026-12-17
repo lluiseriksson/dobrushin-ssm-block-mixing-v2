@@ -66,7 +66,7 @@
 \maketitle
 
 \begin{abstract}
-We present a complete, self-contained, formally verified Version~2 reconstruction of AIRR.SCIENCE Record \texttt{ARR-2026-7APPCT8GM198ERNP}. All unproved four-dimensional continuum $SU(N)$ Yang--Mills assertions, unconditional weak-coupling Dobrushin--Shlosman complete analyticity claims (\texttt{(H-CA)} at arbitrary $g_0 \le g_*$), unconditional weak-coupling log-Sobolev and Osterwalder--Seiler mass-gap claims, and all-volume thermodynamic-limit imports from Version~1 are explicitly retracted and adjudicated in Section~1 and Table~1. In their place, we establish from first principles an unconditional, transcendental-free mathematical theory of finite-volume Dobrushin contraction, Strong Spatial Mixing (SSM), overlapping block-dynamics spectral-gap and entropy-factorization induction, and three independent sharp obstructions to complete analyticity. All 66 headline theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 across five modular libraries (\texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}) over arbitrary ordered fields and $\Q$, mirrored one-to-one by an AST-audited zero-float exact Python/SymPy suite (5/5 exact suites, 7/7 \texttt{pytest -W error}, zero float violations). Our main unconditional results comprise: (1)~Dobrushin $\ell_\infty$ and dual $\ell_1$ contraction, Neumann Green's matrix $D = (I - C)^{-1}$ row-sum bound $\le (1 - \alphaDob)^{-1}$ and uniqueness, TV--oscillation and site-by-site telescoping path coupling inequalities; (2)~weighted Dobrushin exponential decay $D_{ij} \le ((1-\alpha_r) r^{\dist(i,j)})^{-1}$, finite-range Dobrushin-to-SSM amplification, sub-volume pinning stability, explicit Cauchy thermodynamic-limit convergence rate $M/((1-\alpha_r) r^{R_n})$, connected-covariance decay, and an exact rational 4-site chain Green's matrix certificate ($D_{0,3} = 3/55$); (3)~Martinelli--Olivieri/Cesi two-block overlapping variance and entropy factorization with sharp constant $(1-\varepsilon)^{-1}$ attained on the 2-site Ising model, alternating-block gap $\lambda_{\mathrm{block}} \ge (1-\varepsilon)\min(\lambda_A,\lambda_B)$, Cesi mixing ratio $\Cmix(\varepsilon) = (1+\varepsilon)/(1-\varepsilon)$, Weierstrass uniform multi-scale LSI/spectral-gap induction $\rho_m \ge (1 - 2\varepsilon_0/(1-q))\rho_0 > 0$, doubling-scale dominance, and density-ratio perturbation comparison; (4)~three sharp obstructions to complete analyticity: exact degree-parity Dobrushin thresholds and supercritical Bethe-tree phase coexistence at $t = 5/8, m_* = 4/5$ ($\TV_L \ge 4/5$ for all $L$), exact Weak vs.\ Strong Spatial Mixing separation on the decorated binary tree $T_L^{\mathrm{ext}}$ (unpinned $|m_L^+ - m_L^-| \le 4^{-(L-1)}$ via Lipschitz constant $7605/31684 < 1/4$ vs.\ pinned $\TV_L^{\mathrm{pin}} \ge 4/5$), and exact $\Z_2$ plaquette-ladder holonomy conservation with weak-coupling $O(1)$ midpoint jump $\ge 4/5$ at $t_M = 1 - 1/(2M)$ alongside a non-compact discrete harmonic midpoint plateau $1/2$; and (5)~complete quantitative adjudication of Version~1's 4D binomial shell sums, Cesi tail convergence, window exhaustion, Remark~5.2 pointwise variance failure ($7/64 < 1/4$), Remark~6.3 $1/N_t$ scaling obstruction, and algebraic transfer-operator clustering-to-gap mechanics.
+We present a complete, self-contained, formally verified Version~2 reconstruction of AIRR.SCIENCE Record \texttt{ARR-2026-7APPCT8GM198ERNP}. All unproved four-dimensional continuum $SU(N)$ Yang--Mills assertions, unconditional weak-coupling Dobrushin--Shlosman complete analyticity claims (\texttt{(H-CA)} at arbitrary $g_0 \le g_*$), unconditional weak-coupling log-Sobolev and Osterwalder--Seiler mass-gap claims, and all-volume thermodynamic-limit imports from Version~1 are explicitly retracted and adjudicated in Section~1 and Table~1. In their place, we establish from first principles an unconditional, transcendental-free mathematical theory of finite-volume Dobrushin contraction, Strong Spatial Mixing (SSM), overlapping block-dynamics spectral-gap and entropy-factorization induction, and three independent sharp obstructions to complete analyticity. All 71 headline theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 across five modular libraries (\texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}) over arbitrary ordered fields and $\Q$, mirrored one-to-one by an AST-audited zero-float exact Python/SymPy suite (5/5 exact suites, 7/7 \texttt{pytest -W error}, zero float violations). Our main unconditional results comprise: (1)~Dobrushin $\ell_\infty$ and dual $\ell_1$ contraction, Neumann Green's matrix $D = (I - C)^{-1}$ row-sum bound $\le (1 - \alphaDob)^{-1}$ and uniqueness, TV--oscillation, site-by-site telescoping path coupling, and explicit Gibbs-sampler fixed-point derivation of Dobrushin's comparison inequality; (2)~weighted Dobrushin exponential decay $D_{ij} \le ((1-\alpha_r) r^{\dist(i,j)})^{-1}$, finite-range Dobrushin-to-SSM amplification, sub-volume pinning stability, explicit Cauchy thermodynamic-limit convergence rate $M/((1-\alpha_r) r^{R_n})$ with Archimedean boundary uniqueness over $\Q$, connected-covariance decay, and an exact rational 4-site chain Green's matrix certificate ($D_{0,3} = 3/55$); (3)~a direct SSM-to-block-contraction bridge proving that density ratio-mixing $|K(x,y) - \mu(y)| \le \varepsilon\mu(y)$ implies $\|K v\|_\mu^2 \le \varepsilon^2 \|v\|_\mu^2$ on $L_0^2(\mu)$, Martinelli--Olivieri/Cesi two-block overlapping variance and entropy factorization with sharp constant $(1-\varepsilon)^{-1}$ attained on the 2-site Ising model, alternating-block gap $\lambda_{\mathrm{block}} \ge (1-\varepsilon)\min(\lambda_A,\lambda_B)$, Cesi mixing ratio $\Cmix(\varepsilon) = (1+\varepsilon)/(1-\varepsilon)$, Weierstrass uniform multi-scale LSI/spectral-gap induction $\rho_m \ge (1 - 2\varepsilon_0/(1-q))\rho_0 > 0$, doubling-scale dominance, and density-ratio perturbation comparison; (4)~three sharp obstructions to complete analyticity: exact degree-parity Dobrushin thresholds and supercritical Bethe-tree phase coexistence at $t = 5/8, m_* = 4/5$ ($\TV_L \ge 4/5$ for all $L$), exact Weak vs.\ Strong Spatial Mixing separation on the decorated binary tree $T_L^{\mathrm{ext}}$ (unpinned $|m_L^+ - m_L^-| \le 4^{-(L-1)}$ via Lipschitz constant $7605/31684 < 1/4$ vs.\ pinned $\TV_L^{\mathrm{pin}} \ge 4/5$), and exact $\Z_2$ plaquette-ladder holonomy conservation with weak-coupling scaling-window $O(1)$ midpoint jump $\ge 4/5$ at $t_M = 1 - 1/(2M)$ alongside a non-compact discrete harmonic midpoint plateau $1/2$; and (5)~complete quantitative adjudication of Version~1's 4D binomial shell sums, Cesi tail convergence, finite-window exhaustion, Remark~5.2 pointwise variance failure ($7/64 < 1/4$), Remark~6.3 $1/N_t$ scaling obstruction, and Archimedean transfer-operator clustering-to-gap mechanics.
 \end{abstract}
 
 % =========================================================================
@@ -78,7 +78,7 @@ Version~1 of Record \texttt{ARR-2026-7APPCT8GM198ERNP} attempted to package a un
 
 \begin{enumerate}[leftmargin=2em,itemsep=3pt]
 \item \textbf{Unproved complete analyticity import (\texttt{F-CA}).} Version~1 originally declared \texttt{(H-CA)} established at arbitrary weak coupling $g_0 \le g_*$ from Balaban's renormalization-group papers \cite{Balaban1989} via a one-paragraph citation. No derivation of uniform all-volume Dobrushin--Shlosman complete analyticity \texttt{(H-CA)}$_\infty$ for four-dimensional $SU(N)$ lattice Yang--Mills exists in the peer-reviewed literature; establishing it remains an open problem directly tied to the continuum mass-gap program.
-\item \textbf{Finite-window exhaustion (\texttt{F-WIN}).} Any perturbative or multiscale weak-coupling mixing control valid only up to a finite volume threshold $L \le L_*(g_0)$ is strictly exhausted by the thermodynamic limit $L \to \infty$ (Theorem~\ref{thm:v1-window}). Consequently, Version~1's Theorem~C cannot follow from any windowed condition \texttt{(H-CA)}$_{\mathrm{win}}$.
+\item \textbf{Finite-window exhaustion (\texttt{F-WIN}).} Any perturbative or multiscale weak-coupling mixing control valid only up to a finite volume threshold $L \le L_*(g_0)$ is structurally exhausted by the thermodynamic limit $L \to \infty$ (Proposition~\ref{prop:v1-adj}(i) and Proposition~\ref{prop:chain4}(i)). Consequently, Version~1's Theorem~C cannot follow from any windowed condition \texttt{(H-CA)}$_{\mathrm{win}}$.
 \item \textbf{Weak vs.\ Strong Spatial Mixing conflation.} Complete analyticity in the sense of Dobrushin--Shlosman \cite{DobrushinShlosman1985,DobrushinShlosman1987} and Cesi's entropy quasi-factorization \cite{Cesi2001} require Strong Spatial Mixing (SSM) uniformly over \emph{all} pinned sub-volumes $V \subseteq \Lambda$, not merely Weak Spatial Mixing (WSM) on regular cubes. As we prove explicitly in Section~\ref{sec:obstructions}, WSM can hold exponentially fast ($4^{-(L-1)}$) on the full regular volume while SSM fails completely ($\TV_L^{\mathrm{pin}} \ge 4/5$) on a pinned sub-volume at the same coupling.
 \item \textbf{Gauge-holonomy and non-compact obstructions, plus unpinned large-field profiles (\texttt{F-P0}).} Version~1's Proposition~5.5 imported an unpinned large-field suppression exponent $p_0$, and treated compact non-Abelian gauge specifications as if local link boundary perturbations decayed automatically at weak coupling without accounting for Gauss-law holonomy transmission (Section~\ref{sec:obstructions}).
 \end{enumerate}
@@ -95,14 +95,14 @@ Version~1 of Record \texttt{ARR-2026-7APPCT8GM198ERNP} attempted to package a un
 \textbf{Version~1 Item} & \textbf{V2 Disposition} & \textbf{Exact Technical Status in Version~2} \\
 \midrule
 Thm~4.2 / \texttt{(H-CA)} for 4D weak-coupling $SU(N)$ & \textbf{Retracted} & No unconditional proof exists for 4D $SU(N)$ at arbitrary $g_0 \le g_*$; replaced by unconditional finite-volume Dobrushin/SSM theory (Sections~\ref{sec:dobrushin}--\ref{sec:ssm}) and three obstructions (Section~\ref{sec:obstructions}). \\
-Thm~1.1 / Thm~A (4D $SU(N)$ uniform LSI) & \textbf{Retracted} (4D YM) & Replaced by unconditional two-block overlapping variance/entropy factorization and Weierstrass multi-scale induction under explicit contraction $\varepsilon_k$ (Section~\ref{sec:block}). \\
-Thm~1.3 / Thm~B (4D $SU(N)$ OS mass gap) & \textbf{Retracted} (4D YM) & Replaced by unconditional SSM connected-covariance decay (Thm~\ref{thm:ssm-cov}) and algebraic clustering-to-gap contrapositive on positive operators $T = B^*B$ (Thm~\ref{thm:transfer-gap}). \\
-Thm~1.4 / Thm~C (4D $SU(N)$ thermo.\ limit) & \textbf{Retracted} (4D YM) & Window exhaustion proved (Thm~\ref{thm:v1-window}); replaced by unconditional Cauchy thermodynamic-limit convergence under weighted Dobrushin $\alpha_r < 1$ (Thms~\ref{thm:cauchy-rate}--\ref{thm:boundary-uniq}). \\
+Thm~1.1 / Thm~A (4D $SU(N)$ uniform LSI) & \textbf{Retracted} (4D YM) & Replaced by unconditional SSM-to-block contraction (Thm~\ref{thm:ssm-bridge}), two-block overlapping variance/entropy factorization, and Weierstrass multi-scale induction (Section~\ref{sec:block}). \\
+Thm~1.3 / Thm~B (4D $SU(N)$ OS mass gap) & \textbf{Retracted} (4D YM) & Replaced by unconditional SSM connected-covariance decay (Thm~\ref{thm:cauchy-rate}(iii)) and Archimedean clustering-to-gap contrapositive on positive operators $T = B^*B$ (Prop.~\ref{prop:v1-adj}(v)). \\
+Thm~1.4 / Thm~C (4D $SU(N)$ thermo.\ limit) & \textbf{Retracted} (4D YM) & Window exhaustion recorded (Prop.~\ref{prop:v1-adj}(i)); replaced by unconditional Cauchy thermodynamic-limit convergence and Archimedean uniqueness under weighted Dobrushin $\alpha_r < 1$ (Thm~\ref{thm:cauchy-rate}(i)--(ii)). \\
 Prop.~5.5 (\texttt{(H-P0)} large-field profile) & \textbf{Retracted} & Unpinned profile datum removed; zero unaudited companion imports remain. \\
-Prop.~3.1 ($\operatorname{Ric}_{SU(N)} = N/4$) & \textbf{Confirmed} (algebraic) & Retained strictly as an exact Lie-group normalization ratio ($1/2$ for $SU(2)$, $3/4$ for $SU(3)$; Thm~\ref{thm:ricci-audit}), not a 4D YM theorem. \\
-Lemma~5.1 \& Rmk~5.2 (total variance) & \textbf{Confirmed} & Exact law of total variance proved (Thm~\ref{thm:ltv}); pointwise inheritance failure witnessed explicitly by $\Var = 7/64 < 1/4 = \Var(\cdot \mid Y=0)$ (Thm~\ref{thm:rmk52}). \\
-Rmk~5.4 \& Check~6 (Cesi factor) & \textbf{Confirmed} & Citation to Cesi~\cite{Cesi2001} preserved; exact algebraic tail convergence $\le 2 A^{k_0} q^{2^{k_0}}$ mechanized (Thm~\ref{thm:cesi-tail}). \\
-Rmk~6.3 ($1/N_t$ LSI$\not\Rightarrow$OS gap) & \textbf{Confirmed} & Preserved and sharpened via exact $N_t$-slice time-average variance vs.\ temporal zero-mode separation (Thm~\ref{thm:rmk63}). \\
+Prop.~3.1 ($\operatorname{Ric}_{SU(N)} = N/4$) & \textbf{Confirmed} (algebraic) & Retained strictly as a verification remark for the Lie-group normalization ratio ($1/2$ for $SU(2)$, $3/4$ for $SU(3)$; Prop.~\ref{prop:v1-adj}(vi)), not a 4D YM theorem. \\
+Lemma~5.1 \& Rmk~5.2 (total variance) & \textbf{Confirmed} & Exact law of total variance proved (Prop.~\ref{prop:v1-adj}(ii)); pointwise inheritance failure witnessed explicitly by $\Var = 7/64 < 1/4 = \Var(\cdot \mid Y=0)$ (Prop.~\ref{prop:v1-adj}(iii)). \\
+Rmk~5.4 \& Check~6 (Cesi factor) & \textbf{Confirmed} & Citation to Cesi~\cite{Cesi2001} preserved; exact algebraic tail convergence $\le 2 A^{k_0} q^{2^{k_0}}$ mechanized (Thm~\ref{thm:4d-cesi}(ii)). \\
+Rmk~6.3 ($1/N_t$ LSI$\not\Rightarrow$OS gap) & \textbf{Confirmed} & Preserved and sharpened via exact $N_t$-slice time-average variance vs.\ temporal zero-mode separation (Prop.~\ref{prop:v1-adj}(iv)). \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -119,7 +119,7 @@ Within the formally verified AIRR.SCIENCE series, Version~2 maintains strict top
 The present work focuses exclusively on Dobrushin interdependence contraction, Strong Spatial Mixing, Cauchy thermodynamic limits, Martinelli--Olivieri/Cesi overlapping block-dynamics induction, and sharp phase-coexistence, pinning, and gauge-holonomy obstructions to complete analyticity.
 
 \paragraph{Design Philosophy: Transcendental-Free Ordered-Field Mechanization.}
-Every general theorem in Sections~\ref{sec:dobrushin}--\ref{sec:v1-synth} is formulated and proved over an arbitrary linearly ordered field $R$ (instantiating identically over $\R$ and $\Q$) without transcendental functions ($\exp$, $\log$, $\tanh$, $\sqrt{\cdot}$) or floating-point arithmetic. Exponential spatial weights enter purely algebraically via $r^{\dist(i,j)}$ ($r \ge 1$, corresponding to $r = e^\theta$ in $\R$), hyperbolic couplings enter via the exact rational parameter $t = \tanh(\beta) \in [0, 1)$, and operator-norm contractions enter in squared inner-product form $\|P_A P_B v\|_\mu^2 \le \varepsilon^2 \|v\|_\mu^2$. All 66 headline theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 and mirrored one-to-one by an AST-audited zero-float Python/SymPy suite.
+Every general theorem in Sections~\ref{sec:dobrushin}--\ref{sec:v1-synth} is formulated and proved over an arbitrary linearly ordered field $R$ (instantiating identically over $\R$ and $\Q$) without transcendental functions ($\exp$, $\log$, $\tanh$, $\sqrt{\cdot}$) or floating-point arithmetic. Exponential spatial weights enter purely algebraically via $r^{\dist(i,j)}$ ($r \ge 1$, corresponding to $r = e^\theta$ in $\R$), hyperbolic couplings enter via the exact rational parameter $t = \tanh(\beta) \in [0, 1)$, and operator-norm contractions enter in squared inner-product form $\|P_A P_B v\|_\mu^2 \le \varepsilon^2 \|v\|_\mu^2$. All 71 headline theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 and mirrored one-to-one by an AST-audited zero-float Python/SymPy suite. Where a statement uses the Archimedean property to force a limit to zero (Theorems~\ref{thm:cauchy-rate}(ii) and Proposition~\ref{prop:v1-adj}(v)), we explicitly distinguish the finite-$N$ algebraic bound valid over arbitrary ordered fields from the Archimedean conclusion mechanized over $\Q$.
 
 % =========================================================================
 \section{Dobrushin Interdependence, Resolvent Contraction, and Coupling}
@@ -160,12 +160,12 @@ Part~(iii) follows by induction on $k$ using~(ii) and $\operatorname{rowSum}(I)_
 \]
 \end{proof}
 
-In Dobrushin's comparison method \cite{Dobrushin1970,FriedliVelenik2017}, the single-site discrepancy vector $d_i := \mathbb{P}_\pi(\omega_i \ne \omega'_i)$ of an optimal coupling $\pi$ between two finite-volume Gibbs measures $\mu_\Lambda^\tau$ and $\mu_\Lambda^{\tau'}$ satisfies the linear comparison inequality
+In Dobrushin's comparison method \cite{Dobrushin1970,FriedliVelenik2017}, the single-site discrepancy vector $d_i := \mathbb{P}_\pi(\omega_i \ne \omega'_i)$ of a Dobrushin-coupled (Gibbs-sampler fixed-point) coupling $\pi$ between two finite-volume Gibbs measures $\mu_\Lambda^\tau$ and $\mu_\Lambda^{\tau'}$ satisfies the linear comparison inequality
 \begin{equation}
   \label{eq:dob-comp}
   d_i \le (C d)_i + b_i \qquad \forall\, i \in \Lambda,
 \end{equation}
-where $b_i \ge 0$ bounds the exterior single-site mismatch induced by $\tau \ne \tau'$.
+where $b_i \ge 0$ bounds the exterior single-site mismatch induced by $\tau \ne \tau'$. Theorem~\ref{thm:tv-coupling}(iv) below derives \eqref{eq:dob-comp} directly from the finite Gibbs-sampler fixed-point inequality.
 
 \begin{theorem}[$K$-Step Iteration and Finite-Horizon Envelope; Lean \texttt{1.5--1.6}]
 \label{thm:dob-iter}
@@ -222,7 +222,7 @@ For~(i), let $r_i := \operatorname{rowSum}(D)_i \ge 0$. Summing $D_{ij} = I_{ij}
 
 To connect \eqref{eq:dob-comp} directly to observable expectations $|\mu_\Lambda^\tau(f) - \mu_\Lambda^{\tau'}(f)|$, we establish the exact finite-space TV--oscillation and path-interpolation bounds.
 
-\begin{theorem}[TV--Oscillation and Path Coupling; Lean \texttt{1.12--1.14}]
+\begin{theorem}[TV--Oscillation, Path Coupling, and Fixed-Point Comparison; Lean \texttt{1.12--1.15}]
 \label{thm:tv-coupling}
 \leavevmode
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
@@ -238,11 +238,16 @@ To connect \eqref{eq:dob-comp} directly to observable expectations $|\mu_\Lambda
 \[
   \left|\sum_{s=0}^{m-1} \pi_s \big(f(\omega^{(s)}) - f(\omega'^{(s)})\big)\right| \le \sum_{i=0}^{n-1} \delta_i \sum_{s :\, \omega^{(s)}_i \ne \omega'^{(s)}_i} \pi_s.
 \]
+\item (\lid{dobrushin_gibbs_fixed_point_comparison})\\ If $\pi \in R_{\ge 0}^m$ satisfies $\sum_s \pi_s = 1$, $d_j := \sum_s \pi_s \ind_{\omega^{(s)}_j \ne \omega'^{(s)}_j}$, and at every site $i$ the coupled single-site Gibbs update obeys
+\[
+  d_i \le \sum_{s=0}^{m-1} \pi_s \left(\sum_{j=0}^{n-1} C_{ij} \ind_{\omega^{(s)}_j \ne \omega'^{(s)}_j} + b_i\right),
+\]
+then \eqref{eq:dob-comp} holds: $d_i \le (C d)_i + b_i$ for all $i \in \Lambda$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For~(i), set $\mathrm{mid} := (m_{\min}+m_{\max})/2$ and $\mathrm{rad} := (m_{\max}-m_{\min})/2$. Since $\sum_x (\mu_x - \nu_x) = 0$, replacing $f(x)$ by $f(x) - \mathrm{mid}$ leaves the sum unchanged, and $|f(x) - \mathrm{mid}| \le \mathrm{rad}$ gives $|\sum_x (\mu_x - \nu_x) f(x)| \le \mathrm{rad} \sum_x |\mu_x - \nu_x| = \TV(\mu,\nu)(m_{\max}-m_{\min})$. For~(ii), define the hybrid configurations $\eta^{(k)}_i := \omega'_i$ if $i < k$ and $\omega_i$ if $i \ge k$; then $\eta^{(0)} = \omega$, $\eta^{(n)} = \omega'$, and consecutive hybrids agree off site $k$ (and coincide identically when $\omega_k = \omega'_k$), so the triangle inequality telescopes across $k = 0, \dots, n-1$. Part~(iii) applies the triangle inequality to the $\pi_s$-weighted sum and exchanges the $s$- and $i$-summations.
+For~(i), set $\mathrm{mid} := (m_{\min}+m_{\max})/2$ and $\mathrm{rad} := (m_{\max}-m_{\min})/2$. Since $\sum_x (\mu_x - \nu_x) = 0$, replacing $f(x)$ by $f(x) - \mathrm{mid}$ leaves the sum unchanged, and $|f(x) - \mathrm{mid}| \le \mathrm{rad}$ gives $|\sum_x (\mu_x - \nu_x) f(x)| \le \mathrm{rad} \sum_x |\mu_x - \nu_x| = \TV(\mu,\nu)(m_{\max}-m_{\min})$. For~(ii), define the hybrid configurations $\eta^{(k)}_i := \omega'_i$ if $i < k$ and $\omega_i$ if $i \ge k$; then $\eta^{(0)} = \omega$, $\eta^{(n)} = \omega'$, and consecutive hybrids agree off site $k$ (and coincide identically when $\omega_k = \omega'_k$), so the triangle inequality telescopes across $k = 0, \dots, n-1$. Part~(iii) applies the triangle inequality to the $\pi_s$-weighted sum and exchanges the $s$- and $i$-summations. Part~(iv) splits the $b_i$ term using $\sum_s \pi_s = 1$ and swaps the $s$- and $j$-summations to identify $\sum_j C_{ij} d_j = (C d)_i$.
 \end{proof}
 
 Combining Theorem~\ref{thm:tv-coupling}(iii) with Theorem~\ref{thm:dob-resolvent}(iii) at $b_j = \ind_{\tau_j \ne \tau'_j} \le 1$ yields the exact Dobrushin Total-Variation Contraction estimate $|\mu_\Lambda^\tau(f) - \mu_\Lambda^{\tau'}(f)| \le \sum_{i,j} \delta_i (I-C)^{-1}_{ij} \ind_{\tau_j \ne \tau'_j} \le \|\delta(f)\|_1 / (1 - \alphaDob)$.
@@ -296,7 +301,7 @@ For~(i), every nonzero entry has $\dist(i,j) \le R_{\mathrm{range}}$, so $r^{\di
 
 Theorem~\ref{thm:finite-range-pinning}(ii) pinpoints why the weighted Dobrushin condition implies \emph{Strong} Spatial Mixing (and hence Dobrushin--Shlosman complete analyticity on finite-range specifications): pinning arbitrary exterior vertices merely zeros rows and columns of $C$, strictly tightening the contraction. By contrast, Section~\ref{sec:obstructions} proves that Weak Spatial Mixing without the Dobrushin criterion fails precisely because pinning can \emph{destroy} a bulk field cancellation.
 
-\begin{theorem}[Cauchy Limit Rate, Uniqueness, and Covariance Decay; Lean \texttt{2.9--2.11}]
+\begin{theorem}[Cauchy Limit Rate, Uniqueness, and Covariance Decay; Lean \texttt{2.9--2.11, 2.14}]
 \label{thm:cauchy-rate}
 \label{thm:boundary-uniq}
 \label{thm:ssm-cov}
@@ -306,10 +311,11 @@ Theorem~\ref{thm:finite-range-pinning}(ii) pinpoints why the weighted Dobrushin 
 \[
   \big|E_n(\tau_n) - E_m(\tau'_m)\big| \le \frac{M}{(1 - \alpha_r) r^{R_n}}.
 \]
-\item (\lid{thermodynamic_limit_boundary_uniqueness}) For any $C \ge 0$, $r > 1$, and $\Delta \in R$ satisfying $\Delta \le C / r^N$ for all $N \in \N$, Bernoulli's inequality $(1 + (r-1))^N \ge 1 + N(r-1)$ yields the explicit algebraic vanishing rate
+\item (\lid{thermodynamic_limit_boundary_uniqueness}, \lid{thermodynamic_limit_boundary_uniqueness_rat}) Over any linearly ordered field $R$, if $C \ge 0$, $r > 1$, and $\Delta \in R$ satisfies $\Delta \le C / r^N$ for all $N \in \N$, Bernoulli's inequality $(1 + (r-1))^N \ge 1 + N(r-1)$ yields the explicit algebraic rate
 \[
   \Delta \le \frac{C}{1 + N(r - 1)} \qquad \forall\, N \in \N.
 \]
+When $R$ is Archimedean (mechanized unconditionally over $\Q$ for $\Delta \ge 0$ in \lid{thermodynamic_limit_boundary_uniqueness_rat}), choosing $N > C / (\Delta(r-1))$ forces $\Delta = 0$.
 \item (\lid{ssm_connected_covariance_decay}) Let $p$ be a finite probability distribution on $\{0,\dots,m-1\}$, let $h_{\mathrm{cond}}(y) := \E[f \mid Y = y]$ satisfy $|h_{\mathrm{cond}}(y) - h_{\mathrm{cond}}(y')| \le \Delta_L$ for all $y, y'$, and let $g(y) \in [g_{\min}, g_{\max}]$. Then
 \[
   \big|\Cov_p(h_{\mathrm{cond}}, g)\big| \le \frac{g_{\max} - g_{\min}}{2}\,\Delta_L.
@@ -318,7 +324,7 @@ Theorem~\ref{thm:finite-range-pinning}(ii) pinpoints why the weighted Dobrushin 
 \end{theorem}
 
 \begin{proof}
-For~(i), write $E_n(\tau_n) - \sum_s w_s E_n(\sigma_s) = \sum_s w_s (E_n(\tau_n) - E_n(\sigma_s))$ and apply the triangle inequality. For~(ii), $r^N = (1 + (r-1))^N \ge 1 + N(r-1) > 0$, so inverting preserves the bound. For~(iii), let $\mu_h := \sum_z p_z h_{\mathrm{cond}}(z)$ and $g_{\mathrm{mid}} := (g_{\min}+g_{\max})/2$. Since $\sum_y p_y (h_{\mathrm{cond}}(y) - \mu_h) = 0$, we have $\Cov_p(h_{\mathrm{cond}}, g) = \sum_y p_y (h_{\mathrm{cond}}(y) - \mu_h)(g(y) - g_{\mathrm{mid}})$. Moreover, $|h_{\mathrm{cond}}(y) - \mu_h| = |\sum_z p_z (h_{\mathrm{cond}}(y) - h_{\mathrm{cond}}(z))| \le \Delta_L$ and $|g(y) - g_{\mathrm{mid}}| \le (g_{\max} - g_{\min})/2$, yielding the stated bound.
+For~(i), write $E_n(\tau_n) - \sum_s w_s E_n(\sigma_s) = \sum_s w_s (E_n(\tau_n) - E_n(\sigma_s))$ and apply the triangle inequality. For~(ii), $r^N = (1 + (r-1))^N \ge 1 + N(r-1) > 0$, so inverting preserves the bound; over $\Q$, if $\Delta > 0$ then taking $N = \lfloor C / (\Delta(r-1)) \rfloor_+ + 1$ yields $C < \Delta(1 + N(r-1))$, a contradiction. For~(iii), let $\mu_h := \sum_z p_z h_{\mathrm{cond}}(z)$ and $g_{\mathrm{mid}} := (g_{\min}+g_{\max})/2$. Since $\sum_y p_y (h_{\mathrm{cond}}(y) - \mu_h) = 0$, we have $\Cov_p(h_{\mathrm{cond}}, g) = \sum_y p_y (h_{\mathrm{cond}}(y) - \mu_h)(g(y) - g_{\mathrm{mid}})$. Moreover, $|h_{\mathrm{cond}}(y) - \mu_h| = |\sum_z p_z (h_{\mathrm{cond}}(y) - h_{\mathrm{cond}}(z))| \le \Delta_L$ and $|g(y) - g_{\mathrm{mid}}| \le (g_{\max} - g_{\min})/2$, yielding the stated bound.
 \end{proof}
 
 \begin{proposition}[Window Degradation and 4-Site Chain Certificate; Lean \texttt{2.12--2.13}]
@@ -349,7 +355,7 @@ satisfying $D = I + CD = I + DC$, row sums $(9/5, 12/5, 12/5, 9/5) \le 3 = (1 - 
 
 We now establish the Martinelli--Olivieri \cite{MartinelliOlivieri1994a,MartinelliOlivieri1994b,Martinelli1999} and Cesi \cite{Cesi2001} overlapping two-block variance, spectral-gap, and entropy quasi-factorization induction completely algebraically over any linearly ordered field $R$. Let $\mu \in R_{\ge 0}^m$ be a finite probability distribution ($\sum_{x=0}^{m-1} \mu_x = 1$), with weighted inner product $\langle f, g \rangle_\mu := \sum_x \mu_x f(x) g(x)$, squared $L^2(\mu)$ norm $\|f\|_\mu^2 := \langle f, f \rangle_\mu$, expectation $\E_\mu[f] := \sum_x \mu_x f(x)$, and variance $\Var_\mu(f) := \|f - \E_\mu[f]\|_\mu^2$. Note that Cauchy--Schwarz $\langle f, g \rangle_\mu^2 \le \|f\|_\mu^2 \|g\|_\mu^2$ holds algebraically over every ordered field $R$ by minimizing $\|t f - g\|_\mu^2 \ge 0$ (proved in \lid{innerP_cauchy_schwarz}).
 
-Let $\Lambda = A \cup B$ be covered by two overlapping blocks with conditional-expectation projections $P_A, P_B : R^m \to R^m$ that are self-adjoint ($\langle P_X u, v \rangle_\mu = \langle u, P_X v \rangle_\mu$) and idempotent ($P_X^2 = P_X$). Restricting to the mean-zero subspace $L_0^2(\mu)$, the conditional boundary-influence contraction condition reads in square-root-free form:
+Let $\Lambda = A \cup B$ be covered by two overlapping blocks with conditional-expectation projections $P_A, P_B : R^m \to R^m$ that are self-adjoint ($\langle P_X u, v \rangle_\mu = \langle u, P_X v \rangle_\mu$), idempotent ($P_X^2 = P_X$), and fix constant functions ($P_A \mathbf{1} = \mathbf{1}$, $P_B \mathbf{1} = \mathbf{1}$). Note that $P_X \mathbf{1} = \mathbf{1}$ together with self-adjointness ensures invariance of the mean-zero subspace $L_0^2(\mu) := \{v \in R^m : \E_\mu[v] = 0\}$, because $\E_\mu[P_X v] = \langle \mathbf{1}, P_X v \rangle_\mu = \langle P_X \mathbf{1}, v \rangle_\mu = \E_\mu[v]$ (\lid{expectP_proj_eq}). Without $P_B \mathbf{1} = \mathbf{1}$, a self-adjoint projection need not preserve $L_0^2(\mu)$ (for instance, on $m = 2$, $\mu = (1/2, 1/2)$, $P_A = P_B = \operatorname{diag}(1,0)$ obeys \eqref{eq:block-contr} on $L_0^2(\mu)$ at $\varepsilon = 3/4$, yet $f = (1,-1) \in L_0^2(\mu)$ violates the cross-bound because $P_B f = (1,0) \notin L_0^2(\mu)$). On $L_0^2(\mu)$, the conditional boundary-influence contraction condition reads in square-root-free form:
 \begin{equation}
   \label{eq:block-contr}
   \|P_A (P_B v)\|_\mu^2 \le \varepsilon^2 \|v\|_\mu^2 \qquad \forall\, v \in L_0^2(\mu), \qquad 0 \le \varepsilon < 1.
@@ -357,7 +363,7 @@ Let $\Lambda = A \cup B$ be covered by two overlapping blocks with conditional-e
 
 \begin{theorem}[Two-Block Variance and Spectral-Gap Factorization; Lean \texttt{3.1--3.5}]
 \label{thm:two-block}
-Let $P_A, P_B$ be self-adjoint idempotent operators on $L^2(\mu)$ satisfying \eqref{eq:block-contr} with $0 \le \varepsilon < 1$. Then for every $f \in L_0^2(\mu)$:
+Let $P_A, P_B$ be self-adjoint idempotent operators on $L^2(\mu)$ with $P_B \mathbf{1} = \mathbf{1}$ (as holds for all conditional expectations) satisfying \eqref{eq:block-contr} with $0 \le \varepsilon < 1$. Then for every $f \in L_0^2(\mu)$:
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
 \item (\lid{projection_pythagoras}) $\|f\|_\mu^2 = \|f - P_X f\|_\mu^2 + \|P_X f\|_\mu^2$ for $X \in \{A, B\}$;
 \item (\lid{projection_cross_bound}) $2 \langle P_A f, P_B f \rangle_\mu \le \varepsilon \big(\|P_A f\|_\mu^2 + \|P_B f\|_\mu^2\big)$;
@@ -376,7 +382,7 @@ i.e.\ $\lambda_{\mathrm{block}} \ge (1 - \varepsilon)\min(\lambda_A, \lambda_B)$
 \end{theorem}
 
 \begin{proof}
-For~(i), expanding $\|f - P_X f\|_\mu^2 = \|f\|_\mu^2 - 2\langle f, P_X f \rangle_\mu + \|P_X f\|_\mu^2$ and using $\langle f, P_X f \rangle_\mu = \langle P_X f, P_X f \rangle_\mu = \|P_X f\|_\mu^2$ gives Pythagoras. For~(ii), self-adjointness and idempotence give $\langle P_A f, P_B f \rangle_\mu = \langle P_A f, P_A P_B (P_B f) \rangle_\mu$. Applying Cauchy--Schwarz and \eqref{eq:block-contr} to $v = P_B f$ yields
+For~(i), expanding $\|f - P_X f\|_\mu^2 = \|f\|_\mu^2 - 2\langle f, P_X f \rangle_\mu + \|P_X f\|_\mu^2$ and using $\langle f, P_X f \rangle_\mu = \langle P_X f, P_X f \rangle_\mu = \|P_X f\|_\mu^2$ gives Pythagoras. For~(ii), since $P_B$ is self-adjoint and $P_B \mathbf{1} = \mathbf{1}$, $\E_\mu[P_B f] = \langle \mathbf{1}, P_B f \rangle_\mu = \langle P_B \mathbf{1}, f \rangle_\mu = \E_\mu[f] = 0$, so $v := P_B f \in L_0^2(\mu)$. Self-adjointness and idempotence give $\langle P_A f, P_B f \rangle_\mu = \langle P_A f, P_A P_B (P_B f) \rangle_\mu$. Applying Cauchy--Schwarz and \eqref{eq:block-contr} to $v = P_B f \in L_0^2(\mu)$ yields
 \[
   \langle P_A f, P_B f \rangle_\mu^2 \le \|P_A f\|_\mu^2 \|P_A P_B (P_B f)\|_\mu^2 \le \varepsilon^2 \|P_A f\|_\mu^2 \|P_B f\|_\mu^2.
 \]
@@ -390,6 +396,28 @@ Multiplying by $4$ and using the AM--GM identity $4 a b \le (a + b)^2$ gives $(2
 where the second line uses $\langle f, P_X f \rangle_\mu = \|P_X f\|_\mu^2$ and the third line uses~(ii). Multiplying by $1 + \varepsilon > 0$ proves~(iii). For~(iv), subtracting~(iii) from the sum of~(i) for $A$ and $B$ yields $\|f - P_A f\|_\mu^2 + \|f - P_B f\|_\mu^2 = 2\|f\|_\mu^2 - (\|P_A f\|_\mu^2 + \|P_B f\|_\mu^2) \ge (1 - \varepsilon)\|f\|_\mu^2$; dividing by $1 - \varepsilon > 0$ establishes \eqref{eq:var-fac}. Part~(v) multiplies \eqref{eq:var-fac} by $(1-\varepsilon)\lambda_{\min} > 0$ and applies the block Poincaré bounds.
 \end{proof}
 
+Crucially, the $L_0^2(\mu)$ contraction hypothesis \eqref{eq:block-contr} is \emph{derived directly} from Strong Spatial Mixing ratio-mixing on the overlap kernel $K$ representing $P_A P_B$, connecting Pillar~1 to Pillar~2 without circular assumptions.
+
+\begin{theorem}[SSM Density-Mixing Bridge to Two-Block Spectral Gap; Lean \texttt{3.15--3.16}]
+\label{thm:ssm-bridge}
+Let $\mu \in R_{\ge 0}^m$ be a finite probability distribution ($\sum_x \mu_x = 1$), and let $K \in R^{m \times m}$ be a kernel satisfying the Strong Spatial Mixing density ratio-mixing bound
+\begin{equation}
+  \label{eq:ssm-ratio}
+  |K(x, y) - \mu(y)| \le \varepsilon\,\mu(y) \qquad \forall\, x, y \in \{0, \dots, m - 1\}, \qquad \varepsilon \ge 0.
+\end{equation}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item (\lid{ssm_density_mixing_implies_block_contraction}) For every mean-zero observable $v \in L_0^2(\mu)$,
+\[
+  \|K v\|_\mu^2 \le \varepsilon^2 \|v\|_\mu^2.
+\]
+\item (\lid{ssm_kernel_two_block_spectral_gap}) If $P_A, P_B$ are self-adjoint idempotent conditional expectations ($P_B \mathbf{1} = \mathbf{1}$) whose composition $P_A P_B$ is represented by $K$ obeying \eqref{eq:ssm-ratio} with $0 \le \varepsilon < 1$, and blocks $A, B$ satisfy Poincaré inequalities with $\lambda_A, \lambda_B \ge \lambda_{\min} > 0$, then \eqref{eq:block-contr} holds automatically and every $f \in L_0^2(\mu)$ obeys $(1 - \varepsilon)\lambda_{\min}\|f\|_\mu^2 \le \mathcal{E}_A + \mathcal{E}_B$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), because $\sum_y \mu_y v_y = 0$, we have $(Kv)_x = \sum_y (K(x,y) - \mu_y) v_y$ for every $x$. Taking absolute values and applying \eqref{eq:ssm-ratio} yields $|(Kv)_x| \le \varepsilon \sum_y \mu_y |v_y|$. Squaring both sides and applying algebraic Cauchy--Schwarz (\lid{innerP_cauchy_schwarz}) to $\mathbf{1}$ and $|v|$ gives $(\sum_y \mu_y |v_y|)^2 = \langle \mathbf{1}, |v| \rangle_\mu^2 \le \|\mathbf{1}\|_\mu^2 \||v|\|_\mu^2 = \|v\|_\mu^2$, since $\sum_y \mu_y = 1$ and $|v_y|^2 = v_y^2$. Hence $(Kv)_x^2 \le \varepsilon^2 \|v\|_\mu^2$ for every $x$; averaging against $\mu_x \ge 0$ yields $\|Kv\|_\mu^2 \le \varepsilon^2 \|v\|_\mu^2$. Part~(ii) feeds~(i) directly into Theorem~\ref{thm:two-block}(v).
+\end{proof}
+
 \begin{theorem}[Exact Sharpness on the 2-Site Ising Model; Lean \texttt{3.6, 3.14}]
 \label{thm:ising2-sharp}
 On the 4-state configuration space $\{(++), (+-), (-+), (--)\}$ with 2-site symmetric Ising measure $\mu_\varepsilon = \frac{1}{4}(1+\varepsilon, 1-\varepsilon, 1-\varepsilon, 1+\varepsilon)$ ($\varepsilon = \tanh\beta \in [0, 1)$), the conditional expectation matrices $P_1 f = \E[f \mid \sigma_2]$ and $P_2 f = \E[f \mid \sigma_1]$ are
@@ -401,7 +429,7 @@ Then $\spec(P_1 P_2) = \{1, \varepsilon^2, 0, 0\}$, $\spec\big(I - \frac{1}{2}(P
 \[
   \|f\|_{\mu_\varepsilon}^2 = \frac{1}{1 - \varepsilon}\Big(\|f - P_1 f\|_{\mu_\varepsilon}^2 + \|f - P_2 f\|_{\mu_\varepsilon}^2\Big).
 \]
-At $\varepsilon = 1/3$, $P_1 P_2 f = \frac{1}{9} f$ and the symmetrized two-block gap equals $\lambda_{\mathrm{sym}} = (1 - 1/3)/2 = 1/3$ (\lid{block_overlap_spectral_gap_2site_exact}).
+At $\varepsilon = 1/3$, $P_1 \mathbf{1} = P_2 \mathbf{1} = \mathbf{1}$, the overlap kernel $K = P_1 P_2$ attains the exact SSM ratio-mixing equality $|K(x,y) - \mu_\varepsilon(y)| = \varepsilon\,\mu_\varepsilon(y)$ for all $x, y$, the exact $\varepsilon^2 = 1/9$ eigenvector of $P_1 P_2$ is $\sigma_2 = (1, -1, 1, -1)^\top$ ($P_1 P_2 \sigma_2 = \frac{1}{9} \sigma_2$), while $P_1 P_2 f = \varepsilon(1+\varepsilon)\sigma_2 = \frac{4}{9}\sigma_2$ satisfies $\|P_1 P_2 f\|_{\mu_\varepsilon}^2 = \frac{1}{9}\|P_2 f\|_{\mu_\varepsilon}^2$, and the symmetrized two-block gap equals $\lambda_{\mathrm{sym}} = (1 - 1/3)/2 = 1/3$ (\lid{block_overlap_spectral_gap_2site_exact}).
 \end{theorem}
 
 We next formalize the entropy quasi-factorization step and the transcendental-free Weierstrass induction that turns summable scale mixing errors $\varepsilon_k$ into volume-uniform spectral-gap and log-Sobolev constants. Define the \emph{Cesi mixing ratio}
@@ -554,7 +582,7 @@ $L$ & Unpinned $|m_L^+ - m_L^-|$ & Bound $4^{-(L-1)}$ & Pinned $\TV_L^{\mathrm{p
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_wsm_vs_ssm_bethe_separation.pdf}
-\caption{Obstructions~A and~B to Complete Analyticity. (a)~Exact degree-parity Dobrushin curves $\alphaDob^\Delta(t)$ for $\Delta = 2, 3, 4$, separating Dobrushin uniqueness ($t < 1/3$), non-Dobrushin WSM ($1/3 \le t \le 1/2$), and Bethe phase coexistence ($t > 1/2$; witness $t = 5/8, m_* = 4/5$). (b)~Exact WSM vs.\ SSM separation at $t = 5/8$ on $T_L^{\mathrm{ext}}$ (Theorem~\ref{thm:obs-b}): unpinned regular sensitivity decays faster than $4^{-(L-1)}$ while pinned sensitivity stays $\ge 4/5$ for all $L$.}
+\caption{Obstructions~A and~B to Complete Analyticity. (a)~Exact degree-parity Dobrushin curves $\alphaDob^\Delta(t)$ for $\Delta = 2, 3, 4$, separating Dobrushin uniqueness ($t < 1/3$), non-Dobrushin exponential WSM ($1/3 \le t < 1/2$, with polynomial decay at $t = 1/2$), and Bethe phase coexistence ($t > 1/2$; witness $t = 5/8, m_* = 4/5$). (b)~Exact WSM vs.\ SSM separation at $t = 5/8$ on $T_L^{\mathrm{ext}}$ (Theorem~\ref{thm:obs-b}): unpinned regular sensitivity decays faster than $4^{-(L-1)}$ while pinned sensitivity stays $\ge 4/5$ for all $L$.}
 \label{fig:obs-ab}
 \end{figure}
 
@@ -596,7 +624,7 @@ Part~(i) is immediate by induction on $L$ using $v_L^2 = 1$. Part~(ii) combines 
 Part~(v) is direct verification on $h_k$. All ladder expectations are additionally cross-checked by brute-force enumeration over all $2^L$ plaquette configurations for $L \in \{2, 4, 6, 8\}$ in \lid{suite_4_complete_analyticity_obstructions} (giving exact shifts at $t = 3/5$: $\Delta_2 = 15/17$, $\Delta_4 = 3375/12002$, $\Delta_6 = 759375/7612787$, $\Delta_8 = 170859375/4767026372$).
 \end{proof}
 
-Theorem~\ref{thm:obs-c} isolates two structural requirements that Version~1's weak-coupling \texttt{(H-CA)} conflated: (a)~in a weak-coupling scaling regime $1 - t \sim 1/L$, non-local Gauss-law holonomies transmit $O(1)$ shifts across the entire volume unless one restricts to gauge-invariant observables at fixed coupling $\beta$ with a uniform compact-group mass gap; and (b)~without compactness of the target manifold/group, harmonic zero-modes prevent spatial decay at any distance (Figure~\ref{fig:obs-c}).
+Theorem~\ref{thm:obs-c} isolates two distinct mechanisms that Version~1's weak-coupling \texttt{(H-CA)} conflated: (a)~whereas at any \emph{fixed} coupling $t < 1$ the 2D $\Z_2$ ladder decays exponentially as $t^M$, in a weak-coupling scaling window $1 - t \sim 1/L$ (the scaling regime relevant to continuum limits where correlation lengths grow with box size), non-local Gauss-law holonomies transmit $O(1)$ shifts across the entire volume unless one separately controls gauge-invariant observables with a uniform compact-group mass gap; and (b)~without compactness of the target manifold/group, harmonic zero-modes prevent spatial decay at any distance (Figure~\ref{fig:obs-c}).
 
 \begin{figure}[htbp]
 \centering
@@ -633,7 +661,8 @@ Hence any 4D radial Dobrushin bound $S \le K \sum_{r=1}^N \binom{r+3}{3} q^r$ wi
 For~(i), let $S_d(N) := \sum_{r=0}^N \binom{r+d}{d} q^r$. Pascal's identity $\binom{r+d+1}{d+1} - \binom{r-1+d+1}{d+1} = \binom{r+d}{d}$ yields $(1 - q) S_{d+1}(N) = S_d(N) - \binom{N+d+1}{d+1} q^{N+1} \le S_d(N)$. Iterating four times from $(1-q)S_0(N) = 1 - q^{N+1} \le 1$ gives $(1-q)^4 S_3(N) \le 1$. For~(ii), $2^{k_0 + j + 1} = 2 \cdot 2^{k_0 + j}$ gives ratio $A q^{2^{k_0 + j}} \le A q^{2^{k_0}} \le 1/2$, so each term is bounded by $(A^{k_0} q^{2^{k_0}}) 2^{-j}$; summing the geometric series proves~(ii).
 \end{proof}
 
-\begin{theorem}[Adjudication of Version~1 Structural Lemmas; Lean \texttt{5.4--5.9}]
+\begin{proposition}[Adjudication of Version~1 Structural Lemmas; Lean \texttt{5.4--5.10}]
+\label{prop:v1-adj}
 \label{thm:v1-window}
 \label{thm:ltv}
 \label{thm:rmk52}
@@ -642,21 +671,21 @@ For~(i), let $S_d(N) := \sum_{r=0}^N \binom{r+d}{d} q^r$. Pascal's identity $\bi
 \label{thm:ricci-audit}
 \leavevmode
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
-\item (\lid{v1_window_exhaustion_obstruction}) For every finite window $L_* \in \N$, $L = L_* + 1 > L_*$ escapes the window, certifying why \texttt{(H-CA)}$_{\mathrm{win}}$ cannot entail a thermodynamic limit.
+\item (\lid{v1_window_exhaustion_obstruction}) As a formal trust-boundary check, for every finite window threshold $L_* \in \N$, $L = L_* + 1 > L_*$ escapes the window, recording why a finite-window hypothesis \texttt{(H-CA)}$_{\mathrm{win}}$ cannot entail a thermodynamic limit.
 \item (\lid{v1_law_of_total_variance_exact}) For any self-adjoint idempotent conditional expectation $P_Y$ fixing constants and preserving differences, $\Var_\mu(f) = \|f - P_Y f\|_\mu^2 + \|P_Y f - \E_\mu[f]\|_\mu^2$.
 \item (\lid{v1_pointwise_variance_inheritance_failure}) On $\{0,1\}^2$ with joint distribution $p(0,0) = 1/8$, $p(1,0) = 1/8$, $p(0,1) = 3/4$, $p(1,1) = 0$ and $f(x,y) = x$, we have $\E[f] = 1/8$, $\Var(f) = 7/64 = \frac{1}{16} + \frac{3}{64}$, yet $\Var(f \mid Y = 0) = 1/4 = 16/64 > 7/64$, confirming Version~1 Remark~5.2.
 \item (\lid{v1_remark63_time_average_variance_obstruction}) On $N_t \ge 1$ time-slices with single-slice variance $v$, the time-average $F_{N_t} = \frac{1}{N_t}\sum_{t=0}^{N_t - 1} f_t$ has $\Var(F_{N_t}) = v / N_t$ for uncorrelated slices (matching a uniform Euclidean gap), whereas a temporal zero-mode ($\Cov(f_s, f_t) = v$) keeps $\Var(F_{N_t}) = v$, reproducing the $1/N_t$ obstruction of Version~1 Remark~6.3.
-\item (\lid{transfer_operator_clustering_implies_gap}) Over any ordered field $R$, if $0 < q < \lambda$ and $k \in \N$ obeys $C < 1 + k(\lambda / q - 1)$, then $C q^k < \lambda^k$ (via Bernoulli's inequality $(\lambda/q)^k \ge 1 + k(\lambda/q - 1)$). Thus any non-vacuum eigenvalue $\lambda \ge 0$ of a positive operator $T = B^*B$ obeying $\langle v, T^k v \rangle \le C q^k \|v\|^2$ for all $k$ must satisfy $\lambda \le q$.
-\item (\lid{suN_ricci_normalization_audit}) The Lie-algebra Ricci normalization ratio $N/4$ evaluates to $1/2$ ($N = 2$), $3/4$ ($N = 3$), and is strictly positive for all $N \ge 1$.
+\item (\lid{transfer_operator_clustering_implies_gap},\\ \lid{transfer_operator_clustering_gap_rat}) Over any linearly ordered field $R$, if $0 < q < \lambda$ and $k \in \N$ obeys $C < 1 + k(\lambda / q - 1)$, then $C q^k < \lambda^k$ (via Bernoulli's inequality $(\lambda/q)^k \ge 1 + k(\lambda/q - 1)$). Over an Archimedean ordered field (mechanized unconditionally over $\Q$ in \lid{transfer_operator_clustering_gap_rat}), any $\lambda$ obeying $\lambda^k \le C q^k$ for all $k \in \N$ ($q > 0$) must satisfy $\lambda \le q$.
+\item (\lid{suN_ricci_normalization_audit}) Verification remark: the Lie-algebra Ricci normalization ratio $N/4$ evaluates to $1/2$ ($N = 2$), $3/4$ ($N = 3$), and is strictly positive for all $N \ge 1$.
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
-\begin{theorem}[Master Pipeline and Obstruction Trichotomy; Lean \texttt{5.10--5.11}]
+\begin{theorem}[Chained Master Pipeline and Obstruction Trichotomy; Lean \texttt{5.11--5.12}]
 \label{thm:master}
 \leavevmode
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
-\item (\lid{dobrushin_ssm_block_pipeline_master}) Suppose $C$ obeys finite-range Dobrushin contraction ($\operatorname{rowSum}(C) \le \alpha$, range $R_{\mathrm{range}}$, $\alpha_r := \alpha r^{R_{\mathrm{range}}} < 1$, $r \ge 1$) and block-mixing errors satisfy $\varepsilon_k \le \varepsilon_0 q^k$ with $2\varepsilon_0 / (1-q) < 1$. Then all four conclusions hold simultaneously: uniform sub-volume SSM across every pinned $V \subseteq \Lambda$, exponential region-boundary decay \eqref{eq:ssm-region}, Cauchy thermodynamic-limit convergence at rate $M/((1-\alpha_r) r^{R_n})$, and volume-uniform spectral-gap/LSI lower bound $\rho_m \ge (1 - 2\varepsilon_0/(1-q))\rho_0 > 0$ for every scale $m \in \N$.
-\item (\lid{complete_analyticity_obstruction_trichotomy}) Conversely, for every $k \in \N$ and $M \ge 1$, our explicit rational witnesses simultaneously certify: (A)~supercritical Bethe-tree phase coexistence $\TV_{k+1} \ge 4/5$ at $t = 5/8$; (B)~unpinned WSM $|m_{k+1}^+ - m_{k+1}^-| \le 4^{-k}$ coexisting with pinned SSM failure $\TV_{k+1}^{\mathrm{pin}} \ge 4/5$ on $T_{k+1}^{\mathrm{ext}}$; and (C)~weak-coupling $O(1)$ gauge-holonomy midpoint jump $\ge 4/5$ at $t_M = 1 - 1/(2M)$ together with the non-compact harmonic midpoint plateau $1/2$.
+\item (\lid{dobrushin_ssm_block_pipeline_master}) Suppose $C \in R_{\ge 0}^{n \times n}$ obeys finite-range Dobrushin contraction ($\operatorname{rowSum}(C) \le \alpha$, range $R_{\mathrm{range}}$, $r > 1$, $\alpha_r := \alpha r^{R_{\mathrm{range}}} < 1$), $D \in R_{\ge 0}^{n \times n}$ satisfies the resolvent equation $D = I + C D$, and along doubling scales $L_k = 2^k$ the two-block overlap kernels $K_k$ obey the Pillar-1 SSM density ratio-mixing bound $|K_k(x,y) - \mu_k(y)| \le \varepsilon_k\,\mu_k(y)$ with derived rate $\varepsilon_k := \frac{\kappa}{(1 - \alpha_r) r^{2^k}}$ ($\kappa \ge 0$) satisfying the joint threshold $\frac{2\kappa}{(1 - \alpha_r)(r - 1)} < 1$. Then all five conclusions hold simultaneously (deriving the $L_0^2$ block contraction directly from SSM without independent $\varepsilon_k$ assumptions): (1)~uniform sub-volume SSM across every pinned $V \subseteq \Lambda$ with constant $\alpha_r$; (2)~exponential region-boundary decay \eqref{eq:ssm-region}; (3)~Cauchy thermodynamic-limit convergence at rate $M/((1-\alpha_r) r^{R_n})$; (4)~at scale $k_0$, the derived two-block spectral-gap bound $(1 - \varepsilon_{k_0})\lambda_{\min}\|f\|_{\mu_{k_0}}^2 \le \mathcal{E}_A + \mathcal{E}_B$ for every $f \in L_0^2(\mu_{k_0})$ via Theorem~\ref{thm:ssm-bridge}; and (5)~the volume-uniform multi-scale spectral-gap/LSI lower bound $\rho_m \ge \big(1 - \frac{2\kappa}{(1-\alpha_r)(r - 1)}\big)\rho_0 > 0$ for every scale $m \in \N$.
+\item (\lid{complete_analyticity_obstruction_trichotomy}) Conversely, for every $k \in \N$ and $M \ge 1$, our explicit rational witnesses simultaneously certify: (A)~supercritical Bethe-tree phase coexistence $\TV_{k+1} \ge 4/5$ at $t = 5/8$; (B)~unpinned WSM $|m_{k+1}^+ - m_{k+1}^-| \le 4^{-k}$ coexisting with pinned SSM failure $\TV_{k+1}^{\mathrm{pin}} \ge 4/5$ on $T_{k+1}^{\mathrm{ext}}$; and (C)~weak-coupling scaling-window $O(1)$ gauge-holonomy midpoint jump $\ge 4/5$ at $t_M = 1 - 1/(2M)$ together with the non-compact harmonic midpoint plateau $1/2$.
 \end{enumerate}
 \end{theorem}
 
@@ -665,7 +694,7 @@ For~(i), let $S_d(N) := \sum_{r=0}^N \binom{r+d}{d} q^r$. Pascal's identity $\bi
 \label{sec:verification}
 % =========================================================================
 
-All 66 headline theorems in Sections~\ref{sec:dobrushin}--\ref{sec:v1-synth} are mechanized in standalone zero-Mathlib Lean~4.36.0 (\lid{leanprover/lean4:v4.36.0}) compiled with \lid{-DwarningAsError=true} across five modular libraries plus \lid{lean/AuditAxioms.lean}. Every theorem is independently audited via \texttt{\#print axioms}: zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero warnings, and zero forbidden axioms (\lid{sorryAx}, \lid{ofReduceBool}, \lid{trustCompiler}); all dependencies lie strictly within \texttt{[propext, Classical.choice, Quot.sound]}. Every exact rational witness, matrix identity, symbolic spectrum, and brute-force ladder enumeration is mirrored one-to-one by an AST-audited zero-float Python/SymPy suite (\lid{src/verify_zero_float.py}, \lid{tests/test_dobrushin_ssm.py}, 5/5 exact suites, 7/7 \texttt{pytest -W error}, zero float literals or casts), exporting exact rational certificates to \lid{data/verification_summary.json}. Table~\ref{tab:ledger} summarizes the complete verification ledger.
+All 71 headline theorems in Sections~\ref{sec:dobrushin}--\ref{sec:v1-synth} are mechanized in standalone zero-Mathlib Lean~4.36.0 (\lid{leanprover/lean4:v4.36.0}) compiled with \lid{-DwarningAsError=true} across five modular libraries plus \lid{lean/AuditAxioms.lean}. Every theorem is independently audited via \texttt{\#print axioms}: zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero warnings, and zero forbidden axioms (\lid{sorryAx}, \lid{ofReduceBool}, \lid{trustCompiler}); all dependencies lie strictly within \texttt{[propext, Classical.choice, Quot.sound]}. Every exact rational witness, matrix identity, symbolic spectrum, and brute-force ladder enumeration is mirrored one-to-one by an AST-audited zero-float Python/SymPy suite (\lid{src/verify_zero_float.py}, \lid{tests/test_dobrushin_ssm.py}, 5/5 exact suites, 7/7 \texttt{pytest -W error}, zero float literals or casts), exporting exact rational certificates to \lid{data/verification_summary.json}. Table~\ref{tab:ledger} summarizes the complete verification ledger.
 
 \begin{table}[htbp]
 \centering
@@ -676,19 +705,19 @@ All 66 headline theorems in Sections~\ref{sec:dobrushin}--\ref{sec:v1-synth} are
 \toprule
 \textbf{Lean~4.36.0 Module} & \textbf{Thms} & \textbf{Headline Theorems Verified} & \textbf{Exact Python Mirror} \\
 \midrule
-\modid{DobrushinCore.lean} & 14 & \lid{matPow_nonneg} through \lid{coupling_expectation_oscillation_bound} & \lid{suite_1_dobrushin_core} (4-site chain $D$, TV-osc) \\
-\modid{SpatialMixingThermodynamicLimit.lean} & 13 & \lid{weighted_matrix_nonneg} through \lid{chain4_exact_green_matrix} & \lid{suite_2_spatial_mixing_thermo} (15 sub-volumes, Cauchy) \\
-\modid{BlockDynamicsSpectralGap.lean} & 14 & \lid{projection_pythagoras} through \lid{block_overlap_spectral_gap_2site_exact} & \lid{suite_3_block_dynamics_spectral_gap} (2-site Ising, 12-scale Cesi) \\
+\modid{DobrushinCore.lean} & 15 & \lid{matPow_nonneg} through \lid{dobrushin_gibbs_fixed_point_comparison} & \lid{suite_1_dobrushin_core} (4-site chain $D$, TV-osc) \\
+\modid{SpatialMixingThermodynamicLimit.lean} & 14 & \lid{weighted_matrix_nonneg} through \lid{thermodynamic_limit_boundary_uniqueness_rat} & \lid{suite_2_spatial_mixing_thermo} (15 sub-volumes, Cauchy) \\
+\modid{BlockDynamicsSpectralGap.lean} & 16 & \lid{projection_pythagoras} through \lid{ssm_kernel_two_block_spectral_gap} & \lid{suite_3_block_dynamics_spectral_gap} (2-site Ising, SSM bridge, Cesi) \\
 \modid{CompleteAnalyticityObstructions.lean} & 14 & \lid{ising_odd_degree_dobrushin_threshold} through \lid{noncompact_harmonic_interface_obstruction} & \lid{suite_4_complete_analyticity_obstructions} ($T_L^{\mathrm{ext}}$, $2^L$ ladders) \\
-\modid{V1AdjudicationAndSynthesis.lean} & 11 & \lid{binomial_4d_shell_sum_bound} through \lid{complete_analyticity_obstruction_trichotomy} & \lid{suite_5_v1_adjudication_and_synthesis} (4D binom, Rmk~5.2/6.3) \\
+\modid{V1AdjudicationAndSynthesis.lean} & 12 & \lid{binomial_4d_shell_sum_bound} through \lid{complete_analyticity_obstruction_trichotomy} & \lid{suite_5_v1_adjudication_and_synthesis} (4D binom, Rmk~5.2/6.3) \\
 \midrule
-\textbf{Total / Audit} & \textbf{66} & \modid{AuditAxioms.lean}: 66/66 clean, 0 forbidden axioms & \textbf{AST audit: 0 floats, 7/7 pytest} \\
+\textbf{Total / Audit} & \textbf{71} & \modid{AuditAxioms.lean}: 71/71 clean, 0 forbidden axioms & \textbf{AST audit: 0 floats, 7/7 pytest} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Independent Reproduction.}
-From the public MIT companion repository \lid{lluiseriksson/dobrushin-ssm-block-mixing-v2} (tag \texttt{v1.0.0}), full verification reproduces deterministically via:
+From the public MIT companion repository \lid{lluiseriksson/dobrushin-ssm-block-mixing-v2} (tag \texttt{v1.0.1}), full verification reproduces deterministically via:
 \begin{verbatim}
   lake build && lake env lean lean/AuditAxioms.lean
   python3 src/verify_zero_float.py && pytest -v -W error tests/

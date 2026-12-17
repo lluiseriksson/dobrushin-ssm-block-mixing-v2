@@ -49,6 +49,8 @@
       "0",
       "0"
     ],
+    "alt_eps2_eigenvector": "sigma_2 = (1, -1, 1, -1)",
+    "ssm_kernel_ratio_exact": "eps",
     "sym_spectral_gap": "(1 - eps)/2",
     "S_limit_example": "2/5",
     "uniform_cmix_upper_bound": "5/3",

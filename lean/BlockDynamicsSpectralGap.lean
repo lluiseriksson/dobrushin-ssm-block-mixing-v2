@@ -147,8 +147,25 @@ theorem innerP_cauchy_schwarz {R : Type} [Lean.Grind.Field R] [LE R] [LT R]
     grind
 
 -- =========================================================================
--- HEADLINE THEOREMS (14 in BlockDynamicsSpectralGap)
+-- HEADLINE THEOREMS (16 in BlockDynamicsSpectralGap)
 -- =========================================================================
+
+/-- Helper: any self-adjoint operator `P` fixing constants (`P 1 = 1`) preserves
+expectations: `E_μ[P f] = E_μ[f]`. -/
+theorem expectP_proj_eq {R : Type} [Lean.Grind.Field R] {m : Nat}
+    (μ : Fin m → R) (P : (Fin m → R) → (Fin m → R))
+    (hsym : ∀ u v, innerP μ (P u) v = innerP μ u (P v))
+    (hfix : P (fun _ => 1) = fun _ => 1)
+    (f : Fin m → R) :
+    expectP μ (P f) = expectP μ f := by
+  have h1 : expectP μ (P f) = innerP μ (fun _ => 1) (P f) := by
+    unfold expectP innerP; apply sumFin_congr; intro x; grind
+  have h2 : innerP μ (fun _ => 1) (P f) = innerP μ (P (fun _ => 1)) f :=
+    (hsym (fun _ => 1) f).symm
+  rw [hfix] at h2
+  have h3 : innerP μ (fun _ => 1) f = expectP μ f := by
+    unfold expectP innerP; apply sumFin_congr; intro x; grind
+  grind
 
 /-- **Theorem 3.1 (`projection_pythagoras`).**
 Orthogonal projection Pythagorean identity: for any self-adjoint idempotent
@@ -168,20 +185,25 @@ theorem projection_pythagoras {R : Type} [Lean.Grind.Field R] {m : Nat}
   grind
 
 /-- **Theorem 3.2 (`projection_cross_bound`).**
-Under the conditional boundary-influence contraction `‖PA (PB v)‖^2 <= ε^2 ‖v‖^2`
-(`ε >= 0`), the cross-projection inner product satisfies
-`2 ⟨PA f, PB f⟩_μ <= ε (‖PA f‖_μ^2 + ‖PB f‖_μ^2)`. -/
+Under the conditional boundary-influence contraction on mean-zero observables
+`∀ v ∈ L_0^2(μ), ‖PA (PB v)‖^2 <= ε^2 ‖v‖^2` (`ε >= 0`) for self-adjoint
+idempotent conditional expectations fixing constants (`PB 1 = 1`), every
+`f ∈ L_0^2(μ)` satisfies `2 ⟨PA f, PB f⟩_μ <= ε (‖PA f‖_μ^2 + ‖PB f‖_μ^2)`. -/
 theorem projection_cross_bound {R : Type} [Lean.Grind.Field R] [LE R] [LT R]
     [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
     {m : Nat} {μ : Fin m → R} (hμ : ∀ x, 0 ≤ μ x)
     (PA PB : (Fin m → R) → (Fin m → R)) {ε : R} (hε : 0 ≤ ε)
     (hsymA : ∀ u v, innerP μ (PA u) v = innerP μ u (PA v))
+    (hsymB : ∀ u v, innerP μ (PB u) v = innerP μ u (PB v))
     (hidemA : ∀ u, PA (PA u) = PA u)
     (hidemB : ∀ u, PB (PB u) = PB u)
-    (hcontr : ∀ v, normSq μ (PA (PB v)) ≤ ε * ε * normSq μ v)
-    (f : Fin m → R) :
+    (hfixB : PB (fun _ => 1) = fun _ => 1)
+    (hcontr : ∀ v, expectP μ v = 0 → normSq μ (PA (PB v)) ≤ ε * ε * normSq μ v)
+    (f : Fin m → R) (hf0 : expectP μ f = 0) :
     (1 + 1) * innerP μ (PA f) (PB f) ≤
       ε * (normSq μ (PA f) + normSq μ (PB f)) := by
+  have hPB0 : expectP μ (PB f) = 0 := by
+    rw [expectP_proj_eq μ PB hsymB hfixB f, hf0]
   have hrew : innerP μ (PA f) (PB f) = innerP μ (PA f) (PA (PB (PB f))) := by
     rw [hidemB f]
     have h1 := hsymA (PA f) (PB f)
@@ -189,7 +211,7 @@ theorem projection_cross_bound {R : Type} [Lean.Grind.Field R] [LE R] [LT R]
     exact h1
   have hcs := innerP_cauchy_schwarz hμ (PA f) (PA (PB (PB f)))
   rw [← hrew] at hcs
-  have hc2 := mul_le_mul_left_nonneg (normSq_nonneg hμ (PA f)) (hcontr (PB f))
+  have hc2 := mul_le_mul_left_nonneg (normSq_nonneg hμ (PA f)) (hcontr (PB f) hPB0)
   have hsq_le : innerP μ (PA f) (PB f) * innerP μ (PA f) (PB f) ≤
       ε * ε * (normSq μ (PA f) * normSq μ (PB f)) := by
     have ht := Std.IsPreorder.le_trans _ _ _ hcs hc2
@@ -233,8 +255,8 @@ theorem projection_cross_bound {R : Type} [Lean.Grind.Field R] [LE R] [LT R]
     · grind
 
 /-- **Theorem 3.3 (`two_block_projection_sum_bound`).**
-Bessel-angle bound for two overlapping conditional projections:
-`‖PA f‖_μ^2 + ‖PB f‖_μ^2 <= (1 + ε) ‖f‖_μ^2`. -/
+Bessel-angle bound for two overlapping conditional expectations fixing constants:
+for every mean-zero `f ∈ L_0^2(μ)`, `‖PA f‖_μ^2 + ‖PB f‖_μ^2 <= (1 + ε) ‖f‖_μ^2`. -/
 theorem two_block_projection_sum_bound {R : Type} [Lean.Grind.Field R] [LE R] [LT R]
     [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
     {m : Nat} {μ : Fin m → R} (hμ : ∀ x, 0 ≤ μ x)
@@ -243,8 +265,9 @@ theorem two_block_projection_sum_bound {R : Type} [Lean.Grind.Field R] [LE R] [L
     (hsymB : ∀ u v, innerP μ (PB u) v = innerP μ u (PB v))
     (hidemA : ∀ u, PA (PA u) = PA u)
     (hidemB : ∀ u, PB (PB u) = PB u)
-    (hcontr : ∀ v, normSq μ (PA (PB v)) ≤ ε * ε * normSq μ v)
-    (f : Fin m → R) :
+    (hfixB : PB (fun _ => 1) = fun _ => 1)
+    (hcontr : ∀ v, expectP μ v = 0 → normSq μ (PA (PB v)) ≤ ε * ε * normSq μ v)
+    (f : Fin m → R) (hf0 : expectP μ f = 0) :
     normSq μ (PA f) + normSq μ (PB f) ≤ (1 + ε) * normSq μ f := by
   let c : R := 1 / (1 + ε)
   have h1ε_pos : (0 : R) < 1 + ε := by grind
@@ -268,7 +291,7 @@ theorem two_block_projection_sum_bound {R : Type} [Lean.Grind.Field R] [LE R] [L
       apply sumFin_congr; intro x; grind
     rw [hsc, normSq_expand_add]
   rw [hinner_f, hnorm_sum] at hq
-  have hcross := projection_cross_bound hμ PA PB hε hsymA hidemA hidemB hcontr f
+  have hcross := projection_cross_bound hμ PA PB hε hsymA hsymB hidemA hidemB hfixB hcontr f hf0
   have hc2_nonneg : 0 ≤ c * c := by
     have hc0 : 0 ≤ c := by
       unfold c; have := inv_pos_of_pos h1ε_pos; grind
@@ -287,7 +310,8 @@ theorem two_block_projection_sum_bound {R : Type} [Lean.Grind.Field R] [LE R] [L
 
 /-- **Theorem 3.4 (`two_block_variance_factorization`).**
 Exact Martinelli–Olivieri / Cesi Two-Block Variance Factorization Theorem:
-if `0 <= ε < 1` and `‖PA PB v‖^2 <= ε^2 ‖v‖^2`, then
+if `0 <= ε < 1`, `PB 1 = 1`, and `‖PA PB v‖^2 <= ε^2 ‖v‖^2` on `L_0^2(μ)`, then
+for all `f ∈ L_0^2(μ)`,
 `‖f‖_μ^2 <= (1 / (1 - ε)) (‖f - PA f‖_μ^2 + ‖f - PB f‖_μ^2)`. -/
 theorem two_block_variance_factorization {R : Type} [Lean.Grind.Field R] [LE R] [LT R]
     [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
@@ -297,13 +321,14 @@ theorem two_block_variance_factorization {R : Type} [Lean.Grind.Field R] [LE R] 
     (hsymB : ∀ u v, innerP μ (PB u) v = innerP μ u (PB v))
     (hidemA : ∀ u, PA (PA u) = PA u)
     (hidemB : ∀ u, PB (PB u) = PB u)
-    (hcontr : ∀ v, normSq μ (PA (PB v)) ≤ ε * ε * normSq μ v)
-    (f : Fin m → R) :
+    (hfixB : PB (fun _ => 1) = fun _ => 1)
+    (hcontr : ∀ v, expectP μ v = 0 → normSq μ (PA (PB v)) ≤ ε * ε * normSq μ v)
+    (f : Fin m → R) (hf0 : expectP μ f = 0) :
     normSq μ f ≤ (1 / (1 - ε)) *
       (normSq μ (fun x => f x - PA f x) + normSq μ (fun x => f x - PB f x)) := by
   have hpA := projection_pythagoras μ PA hsymA hidemA f
   have hpB := projection_pythagoras μ PB hsymB hidemB f
-  have hsum := two_block_projection_sum_bound hμ PA PB hε0 hsymA hsymB hidemA hidemB hcontr f
+  have hsum := two_block_projection_sum_bound hμ PA PB hε0 hsymA hsymB hidemA hidemB hfixB hcontr f hf0
   have hineq : (1 - ε) * normSq μ f ≤
       normSq μ (fun x => f x - PA f x) + normSq μ (fun x => f x - PB f x) := by grind
   have hdiv := le_div_of_mul_le (show (0 : R) < 1 - ε by grind) hineq
@@ -312,8 +337,9 @@ theorem two_block_variance_factorization {R : Type} [Lean.Grind.Field R] [LE R] 
 
 /-- **Theorem 3.5 (`two_block_spectral_gap_lower_bound`).**
 Exact Two-Block Overlapping Spectral-Gap Bound: if blocks `A, B` satisfy
-Poincaré inequalities with gaps `λ_A, λ_B >= λ_min > 0` and overlap mixing
-`ε ∈ [0, 1)`, then `((1 - ε) * λ_min) * ‖f‖_μ^2 <= E_A + E_B`. -/
+Poincaré inequalities with gaps `λ_A, λ_B >= λ_min > 0`, `PB 1 = 1`, and overlap
+mixing `ε ∈ [0, 1)` on `L_0^2(μ)`, then `((1 - ε) * λ_min) * ‖f‖_μ^2 <= E_A + E_B`
+for every `f ∈ L_0^2(μ)`. -/
 theorem two_block_spectral_gap_lower_bound {R : Type} [Lean.Grind.Field R] [LE R] [LT R]
     [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
     {m : Nat} {μ : Fin m → R} (hμ : ∀ x, 0 ≤ μ x)
@@ -324,19 +350,20 @@ theorem two_block_spectral_gap_lower_bound {R : Type} [Lean.Grind.Field R] [LE R
     (hsymB : ∀ u v, innerP μ (PB u) v = innerP μ u (PB v))
     (hidemA : ∀ u, PA (PA u) = PA u)
     (hidemB : ∀ u, PB (PB u) = PB u)
-    (hcontr : ∀ v, normSq μ (PA (PB v)) ≤ ε * ε * normSq μ v)
-    (f : Fin m → R)
+    (hfixB : PB (fun _ => 1) = fun _ => 1)
+    (hcontr : ∀ v, expectP μ v = 0 → normSq μ (PA (PB v)) ≤ ε * ε * normSq μ v)
+    (f : Fin m → R) (hf0 : expectP μ f = 0)
     (hpoincA : lamA * normSq μ (fun x => f x - PA f x) ≤ E_A)
     (hpoincB : lamB * normSq μ (fun x => f x - PB f x) ≤ E_B) :
     ((1 - ε) * lamMin) * normSq μ f ≤ E_A + E_B := by
-  have hfac := two_block_variance_factorization hμ PA PB hε0 hε1 hsymA hsymB hidemA hidemB hcontr f
+  have hfac := two_block_variance_factorization hμ PA PB hε0 hε1 hsymA hsymB hidemA hidemB hfixB hcontr f hf0
   have h1 : lamMin * normSq μ (fun x => f x - PA f x) ≤ E_A := by
     have hm := mul_le_mul_right_nonneg hA_ge (normSq_nonneg hμ (fun x => f x - PA f x))
     exact Std.IsPreorder.le_trans _ _ _ hm hpoincA
   have h2 : lamMin * normSq μ (fun x => f x - PB f x) ≤ E_B := by
     have hm := mul_le_mul_right_nonneg hB_ge (normSq_nonneg hμ (fun x => f x - PB f x))
     exact Std.IsPreorder.le_trans _ _ _ hm hpoincB
-  clear hsymA hsymB hidemA hidemB hcontr hpoincA hpoincB hA_ge hB_ge
+  clear hsymA hsymB hidemA hidemB hfixB hcontr hf0 hpoincA hpoincB hA_ge hB_ge
   have hne : (1 : R) - ε ≠ 0 := by grind
   have hmul := mul_le_mul_left_nonneg
     (Lean.Grind.OrderedRing.mul_nonneg (show (0 : R) ≤ 1 - ε by grind) (show (0 : R) ≤ lamMin by grind)) hfac
@@ -707,30 +734,189 @@ theorem ratio_mixing_spectral_gap_comparison {R : Type} [Lean.Grind.Field R] [LE
     have hm := mul_le_mul_right_nonneg (hlow x) (hg x)
     grind
 
+/-- Second spin coordinate `σ_2` on `Fin 4` = `{++, +-, -+, --}`. -/
+def ising2Sig2 {R : Type} [Lean.Grind.Field R] : Fin 4 → R
+  | ⟨0, _⟩ => 1
+  | ⟨1, _⟩ => -1
+  | ⟨2, _⟩ => 1
+  | ⟨3, _⟩ => -1
+
 /-- **Theorem 3.14 (`block_overlap_spectral_gap_2site_exact`).**
 Exact concrete rational verification on the 2-site Ising model at `ε = 1/3`:
-`Π_1, Π_2` are exact projections, the alternating operator satisfies
-`Π_1 (Π_2 f) = (1/9) f` on the magnetization eigenmode (`t^2 = 1/9`),
-and the symmetrized two-block Dirichlet form achieves the exact spectral gap
-`λ_sym = (1 - 1/3) / 2 = 1/3`. -/
+`Π_1, Π_2` fix constants (`Π_1 1 = 1, Π_2 1 = 1`), the exact `ε^2 = 1/9`
+eigenvector of `Π_1 Π_2` is `σ_2` (`Π_1 (Π_2 σ_2) = (1/9) σ_2`), on the
+magnetization witness `f = σ_1 + σ_2` we have `Π_1 (Π_2 f) = (4/9) σ_2` and
+`‖Π_1 (Π_2 f)‖^2 = (1/9) ‖Π_2 f‖^2`, and the symmetrized two-block Dirichlet
+form achieves the exact spectral gap `λ_sym = (1 - 1/3) / 2 = 1/3`. -/
 theorem block_overlap_spectral_gap_2site_exact :
     let ε : Rat := 1 / 3
     let μ := ising2Mu ε
     let f := ising2Mag (R := Rat)
+    let s2 := ising2Sig2 (R := Rat)
     sumFin 4 μ = 1 ∧
     (∀ x : Fin 4, 0 ≤ μ x) ∧
+    (∀ x : Fin 4, ising2Pi1 ε (fun _ => 1) x = 1 ∧ ising2Pi2 ε (fun _ => 1) x = 1) ∧
+    (∀ x : Fin 4, ising2Pi1 ε (ising2Pi2 ε s2) x = (ε * ε) * s2 x) ∧
+    (∀ x : Fin 4, ising2Pi1 ε (ising2Pi2 ε f) x = (ε * (1 + ε)) * s2 x) ∧
     normSq μ (ising2Pi1 ε (ising2Pi2 ε f)) = (ε * ε) * normSq μ (ising2Pi2 ε f) ∧
     (normSq μ (fun x => f x - ising2Pi1 ε f x) +
      normSq μ (fun x => f x - ising2Pi2 ε f x)) / (1 + 1) =
       ((1 - ε) / (1 + 1)) * normSq μ f ∧
     ((1 - ε) / (1 + 1) : Rat) = 1 / 3 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · simp only [sumFin4_eq, ising2Mu]; grind
   · intro x
     match x with
     | ⟨0, _⟩ | ⟨1, _⟩ | ⟨2, _⟩ | ⟨3, _⟩ => simp only [ising2Mu]; grind
+  · intro x
+    match x with
+    | ⟨0, _⟩ | ⟨1, _⟩ | ⟨2, _⟩ | ⟨3, _⟩ => simp only [ising2Pi1, ising2Pi2]; grind
+  · intro x
+    match x with
+    | ⟨0, _⟩ | ⟨1, _⟩ | ⟨2, _⟩ | ⟨3, _⟩ => simp only [ising2Pi1, ising2Pi2, ising2Sig2]; grind
+  · intro x
+    match x with
+    | ⟨0, _⟩ | ⟨1, _⟩ | ⟨2, _⟩ | ⟨3, _⟩ => simp only [ising2Pi1, ising2Pi2, ising2Mag, ising2Sig2]; grind
   · simp only [normSq, innerP, sumFin4_eq, ising2Mu, ising2Mag, ising2Pi1, ising2Pi2]; grind
   · simp only [normSq, innerP, sumFin4_eq, ising2Mu, ising2Mag, ising2Pi1, ising2Pi2]; grind
   · grind
+
+/-- **Theorem 3.15 (`ssm_density_mixing_implies_block_contraction`).**
+Direct Pillar-1-to-Pillar-2 Bridge: if a finite Markov overlap kernel `K`
+satisfies the SSM density ratio-mixing bound `|K(x, y) - μ(y)| <= ε * μ(y)`
+for all `x, y` (`ε >= 0`) with respect to a probability measure `μ`
+(`μ >= 0, ∑ μ = 1`), then for EVERY mean-zero observable `v ∈ L_0^2(μ)`
+(`E_μ[v] = 0`), the squared `L^2(μ)` norm contracts strictly:
+`‖K v‖_μ^2 <= ε^2 ‖v‖_μ^2`. -/
+theorem ssm_density_mixing_implies_block_contraction {R : Type} [Lean.Grind.Field R] [LE R] [LT R]
+    [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
+    [DecidableRel (LE.le (α := R))]
+    {m : Nat} {μ : Fin m → R} (hμ0 : ∀ x, 0 ≤ μ x) (hμ1 : sumFin m μ = 1)
+    (K : Fin m → Fin m → R) {ε : R} (hε : 0 ≤ ε)
+    (hssm : ∀ x y, absR (K x y - μ y) ≤ ε * μ y)
+    (v : Fin m → R) (hv0 : expectP μ v = 0) :
+    normSq μ (matVec K v) ≤ ε * ε * normSq μ v := by
+  -- Step 1: L^1(μ)^2 <= L^2(μ)^2 by Cauchy-Schwarz against 1
+  have hl1_sq : (sumFin m (fun y => μ y * absR (v y))) *
+      (sumFin m (fun y => μ y * absR (v y))) ≤ normSq μ v := by
+    have hcs := innerP_cauchy_schwarz hμ0 (fun _ => 1) (fun y => absR (v y))
+    have h1 : innerP μ (fun _ => 1) (fun y => absR (v y)) =
+        sumFin m (fun y => μ y * absR (v y)) := by
+      unfold innerP; apply sumFin_congr; intro y; grind
+    have h2 : normSq μ (fun _ => 1) = 1 := by
+      unfold normSq innerP
+      have : sumFin m (fun y => μ y * 1 * 1) = sumFin m μ := by
+        apply sumFin_congr; intro y; grind
+      rw [this, hμ1]
+    have h3 : normSq μ (fun y => absR (v y)) = normSq μ v := by
+      unfold normSq innerP
+      apply sumFin_congr; intro y
+      have ha : absR (v y) * absR (v y) = v y * v y := by
+        unfold absR; split <;> grind
+      grind
+    rw [h1, h2, h3] at hcs
+    grind
+  -- Step 2: pointwise bound |K v (x)| <= ε * ∑_y μ_y |v_y|
+  have hpt : ∀ x, matVec K v x * matVec K v x ≤ ε * ε * normSq μ v := by
+    intro x
+    have hrew : matVec K v x = sumFin m (fun y => (K x y - μ y) * v y) := by
+      unfold matVec
+      have hsub : sumFin m (fun y => (K x y - μ y) * v y) =
+          sumFin m (fun y => K x y * v y) - sumFin m (fun y => μ y * v y) := by
+        rw [← sumFin_sub]; apply sumFin_congr; intro y; grind
+      rw [hsub]
+      unfold expectP at hv0
+      grind
+    have habs : absR (matVec K v x) ≤ ε * sumFin m (fun y => μ y * absR (v y)) := by
+      rw [hrew, ← sumFin_smul_left]
+      have h1 := absR_sumFin_le (fun y => (K x y - μ y) * v y)
+      have h2 : sumFin m (fun y => absR ((K x y - μ y) * v y)) ≤
+          sumFin m (fun y => ε * (μ y * absR (v y))) := by
+        apply sumFin_mono; intro y
+        have hmul_abs : absR ((K x y - μ y) * v y) = absR (K x y - μ y) * absR (v y) := by
+          unfold absR
+          by_cases ha : 0 ≤ K x y - μ y <;> by_cases hb : 0 ≤ v y
+          · have hp := Lean.Grind.OrderedRing.mul_nonneg ha hb
+            simp only [ha, hb, hp, ↓reduceIte]
+          · have hnb : 0 ≤ -v y := by grind
+            have hnp := Lean.Grind.OrderedRing.mul_nonneg ha hnb
+            by_cases hz : (K x y - μ y) * v y = 0
+            · simp only [ha, hb, hz, ↓reduceIte]; grind
+            · have hneg : ¬(0 ≤ (K x y - μ y) * v y) := by grind
+              simp only [ha, hb, hneg, ↓reduceIte]; grind
+          · have hna : 0 ≤ -(K x y - μ y) := by grind
+            have hnp := Lean.Grind.OrderedRing.mul_nonneg hna hb
+            by_cases hz : (K x y - μ y) * v y = 0
+            · simp only [ha, hb, hz, ↓reduceIte]; grind
+            · have hneg : ¬(0 ≤ (K x y - μ y) * v y) := by grind
+              simp only [ha, hb, hneg, ↓reduceIte]; grind
+          · have hna : 0 ≤ -(K x y - μ y) := by grind
+            have hnb : 0 ≤ -v y := by grind
+            have hp := Lean.Grind.OrderedRing.mul_nonneg hna hnb
+            have hp' : 0 ≤ (K x y - μ y) * v y := by grind
+            simp only [ha, hb, hp', ↓reduceIte]; grind
+        rw [hmul_abs]
+        have hm := mul_le_mul_right_nonneg (hssm x y) (absR_nonneg (v y))
+        grind
+      exact Std.IsPreorder.le_trans _ _ _ h1 h2
+    have hL1_nn : 0 ≤ sumFin m (fun y => μ y * absR (v y)) :=
+      sumFin_nonneg (fun y => Lean.Grind.OrderedRing.mul_nonneg (hμ0 y) (absR_nonneg (v y)))
+    have hA0 : 0 ≤ absR (matVec K v x) := absR_nonneg _
+    have hB0 : 0 ≤ ε * sumFin m (fun y => μ y * absR (v y)) :=
+      Lean.Grind.OrderedRing.mul_nonneg hε hL1_nn
+    have hsq1 : absR (matVec K v x) * absR (matVec K v x) ≤
+        (ε * sumFin m (fun y => μ y * absR (v y))) *
+        (ε * sumFin m (fun y => μ y * absR (v y))) := by
+      have hm1 := mul_le_mul_left_nonneg hA0 habs
+      have hm2 := mul_le_mul_right_nonneg habs hB0
+      exact Std.IsPreorder.le_trans _ _ _ hm1 hm2
+    have habs_sq : absR (matVec K v x) * absR (matVec K v x) = matVec K v x * matVec K v x := by
+      unfold absR; split <;> grind
+    rw [habs_sq] at hsq1
+    have hsq2 := mul_le_mul_left_nonneg (Lean.Grind.OrderedRing.mul_nonneg hε hε) hl1_sq
+    grind
+  -- Step 3: average over μ (∑ μ = 1)
+  have hsum_le : sumFin m (fun x => μ x * matVec K v x * matVec K v x) ≤
+      sumFin m (fun x => μ x * (ε * ε * normSq μ v)) := by
+    apply sumFin_mono; intro x
+    have hm := mul_le_mul_left_nonneg (hμ0 x) (hpt x)
+    grind
+  rw [sumFin_smul_right, hμ1] at hsum_le
+  have hdef : normSq μ (matVec K v) = sumFin m (fun x => μ x * matVec K v x * matVec K v x) := rfl
+  rw [hdef]
+  grind
+
+/-- **Theorem 3.16 (`ssm_kernel_two_block_spectral_gap`).**
+End-to-End Single-Scale SSM-to-Spectral-Gap Theorem: if self-adjoint idempotent
+conditional expectations `PA, PB` (`PB 1 = 1`) have product `PA ∘ PB` represented
+by a finite kernel `K` obeying the SSM ratio-mixing bound
+`|K(x, y) - μ(y)| <= ε * μ(y)` (`0 <= ε < 1`), then `L_0^2(μ)` contraction is
+*derived* (not assumed) and every `f ∈ L_0^2(μ)` satisfies
+`((1 - ε) * λ_min) * ‖f‖_μ^2 <= E_A + E_B`. -/
+theorem ssm_kernel_two_block_spectral_gap {R : Type} [Lean.Grind.Field R] [LE R] [LT R]
+    [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
+    [DecidableRel (LE.le (α := R))]
+    {m : Nat} {μ : Fin m → R} (hμ0 : ∀ x, 0 ≤ μ x) (hμ1 : sumFin m μ = 1)
+    (PA PB : (Fin m → R) → (Fin m → R)) (K : Fin m → Fin m → R)
+    {ε lamA lamB lamMin E_A E_B : R}
+    (hε0 : 0 ≤ ε) (hε1 : ε < 1)
+    (hlamMin : 0 < lamMin) (hA_ge : lamMin ≤ lamA) (hB_ge : lamMin ≤ lamB)
+    (hsymA : ∀ u v, innerP μ (PA u) v = innerP μ u (PA v))
+    (hsymB : ∀ u v, innerP μ (PB u) v = innerP μ u (PB v))
+    (hidemA : ∀ u, PA (PA u) = PA u)
+    (hidemB : ∀ u, PB (PB u) = PB u)
+    (hfixB : PB (fun _ => 1) = fun _ => 1)
+    (hKrep : ∀ v, PA (PB v) = matVec K v)
+    (hssm : ∀ x y, absR (K x y - μ y) ≤ ε * μ y)
+    (f : Fin m → R) (hf0 : expectP μ f = 0)
+    (hpoincA : lamA * normSq μ (fun x => f x - PA f x) ≤ E_A)
+    (hpoincB : lamB * normSq μ (fun x => f x - PB f x) ≤ E_B) :
+    ((1 - ε) * lamMin) * normSq μ f ≤ E_A + E_B := by
+  have hcontr : ∀ v, expectP μ v = 0 → normSq μ (PA (PB v)) ≤ ε * ε * normSq μ v := by
+    intro v hv0
+    rw [hKrep v]
+    exact ssm_density_mixing_implies_block_contraction hμ0 hμ1 K hε0 hssm v hv0
+  exact two_block_spectral_gap_lower_bound hμ0 PA PB hε0 hε1 hlamMin hA_ge hB_ge
+    hsymA hsymB hidemA hidemB hfixB hcontr f hf0 hpoincA hpoincB
 
 end DobrushinSSMV2

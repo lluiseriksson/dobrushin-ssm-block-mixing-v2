@@ -1139,4 +1139,50 @@ theorem coupling_expectation_oscillation_bound {R Ω : Type} [DecidableEq Ω]
     · simp only [h, ↓reduceIte]; grind
   grind
 
+/-- **Theorem 1.15 (`dobrushin_gibbs_fixed_point_comparison`).**
+Derivation of Dobrushin's linear comparison inequality `d_i <= (C d)_i + b_i`
+from a finite Dobrushin-coupled Gibbs-sampler fixed point `π`: if `π >= 0`
+has total mass `∑_s π_s = 1`, `d_j = ∑_s π_s 1_{ω_s(j) ≠ ω'_s(j)}`, and at
+each site `i` the coupled single-site Gibbs update obeys
+`d_i <= ∑_s π_s (∑_j C_{ij} 1_{ω_s(j) ≠ ω'_s(j)} + b_i)`, then
+`d_i <= (C d)_i + b_i` for every site `i`. -/
+theorem dobrushin_gibbs_fixed_point_comparison {R Ω : Type} [DecidableEq Ω]
+    [Lean.Grind.Field R] [LE R] [LT R]
+    [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
+    {n m : Nat} (C : Fin n → Fin n → R) (b : Fin n → R)
+    (π : Fin m → R) (hπ1 : sumFin m π = 1)
+    (cfg1 cfg2 : Fin m → (Fin n → Ω))
+    (d : Fin n → R)
+    (hd : ∀ j, d j = sumFin m (fun s => if cfg1 s j = cfg2 s j then 0 else π s))
+    (hfp : ∀ i, d i ≤ sumFin m (fun s =>
+      π s * (sumFin n (fun j => if cfg1 s j = cfg2 s j then 0 else C i j) + b i))) :
+    ∀ i, d i ≤ matVec C d i + b i := by
+  intro i
+  have hrew : sumFin m (fun s =>
+      π s * (sumFin n (fun j => if cfg1 s j = cfg2 s j then 0 else C i j) + b i)) =
+      matVec C d i + b i := by
+    have hsplit : sumFin m (fun s =>
+        π s * (sumFin n (fun j => if cfg1 s j = cfg2 s j then 0 else C i j) + b i)) =
+        sumFin m (fun s => π s * sumFin n (fun j => if cfg1 s j = cfg2 s j then 0 else C i j)) +
+        sumFin m (fun s => π s * b i) := by
+      rw [← sumFin_add]
+      apply sumFin_congr; intro s; grind
+    rw [hsplit, sumFin_smul_right, hπ1]
+    have hswap : sumFin m (fun s => π s * sumFin n (fun j => if cfg1 s j = cfg2 s j then 0 else C i j)) =
+        matVec C d i := by
+      have h1 : sumFin m (fun s => π s * sumFin n (fun j => if cfg1 s j = cfg2 s j then 0 else C i j)) =
+          sumFin m (fun s => sumFin n (fun j => π s * (if cfg1 s j = cfg2 s j then 0 else C i j))) := by
+        apply sumFin_congr; intro s; rw [sumFin_smul_left]
+      rw [h1, sumFin_swap]
+      unfold matVec
+      apply sumFin_congr; intro j
+      rw [hd j, ← sumFin_smul_left]
+      apply sumFin_congr; intro s
+      by_cases h : cfg1 s j = cfg2 s j
+      · simp only [h, ↓reduceIte]; grind
+      · simp only [h, ↓reduceIte]; grind
+    rw [hswap]; grind
+  rw [← hrew]
+  exact hfp i
+
 end DobrushinSSMV2

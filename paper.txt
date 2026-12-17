@@ -20,34 +20,35 @@ Version 1 are explicitly retracted and adjudicated in Section 1 and Table 1. In 
 establish from first principles an unconditional, transcendental-free mathematical theory of
 finite-volume Dobrushin contraction, Strong Spatial Mixing (SSM), overlapping block-dynamics
 spectral-gap and entropy-factorization induction, and three independent sharp obstructions to
-complete analyticity. All 66 headline theorems are machine-checked in standalone zero-Mathlib
+complete analyticity. All 71 headline theorems are machine-checked in standalone zero-Mathlib
 Lean 4.36.0 across five modular libraries (-DwarningAsError=true, zero sorry, zero admit,
 zero native_decide, axioms strictly within [propext, Classical.choice, Quot.sound])
 over arbitrary ordered fields and Q, mirrored one-to-one by an AST-audited zero-float exact
-Python/SymPy suite (5/5 exact suites, 7/7 pytest -W error, zero float violations). Our
-main unconditional results comprise: (1) Dobrushin ℓ∞ and dual ℓ1 contraction, Neumann
-Green’s matrix D = (I − C)−1 row-sum bound ≤ (1 − αDob )−1 and uniqueness, TV–oscillation
-and site-by-site telescoping path coupling inequalities; (2) weighted Dobrushin exponential
-decay Dij ≤ ((1 − αr )rdist(i,j) )−1 , finite-range Dobrushin-to-SSM amplification, sub-volume
-pinning stability, explicit Cauchy thermodynamic-limit convergence rate M/((1 − αr )rRn ),
-connected-covariance decay, and an exact rational 4-site chain Green’s matrix certificate
-(D0,3 = 3/55); (3) Martinelli–Olivieri/Cesi two-block overlapping variance and entropy factorization with sharp constant (1 − ε)−1 attained on the 2-site Ising model, alternating-block
-gap λblock ≥ (1 − ε) min(λA , λB ), Cesi mixing ratio Cmix (ε) = (1 + ε)/(1 − ε), Weierstrass
-uniform multi-scale LSI/spectral-gap induction ρm ≥ (1 − 2ε0 /(1 − q))ρ0 > 0, doubling-scale
-dominance, and density-ratio perturbation comparison; (4) three sharp obstructions to complete analyticity: exact degree-parity Dobrushin thresholds and supercritical Bethe-tree phase
-coexistence at t = 5/8, m∗ = 4/5 (TVL ≥ 4/5 for all L), exact Weak vs. Strong Spatial
+Python/SymPy suite (5/5 exact suites, 7/7 pytest -W error, zero float violations). Our main
+unconditional results comprise: (1) Dobrushin ℓ∞ and dual ℓ1 contraction, Neumann Green’s
+matrix D = (I − C)−1 row-sum bound ≤ (1 − αDob )−1 and uniqueness, TV–oscillation, site-bysite telescoping path coupling, and explicit Gibbs-sampler fixed-point derivation of Dobrushin’s
+comparison inequality; (2) weighted Dobrushin exponential decay Dij ≤ ((1 − αr )rdist(i,j) )−1 ,
+finite-range Dobrushin-to-SSM amplification, sub-volume pinning stability, explicit Cauchy
+thermodynamic-limit convergence rate M/((1−αr )rRn ) with Archimedean boundary uniqueness
+over Q, connected-covariance decay, and an exact rational 4-site chain Green’s matrix certificate
+(D0,3 = 3/55); (3) a direct SSM-to-block-contraction bridge proving that density ratio-mixing
+|K(x, y) − µ(y)| ≤ εµ(y) implies ∥Kv∥2µ ≤ ε2 ∥v∥2µ on L20 (µ), Martinelli–Olivieri/Cesi twoblock overlapping variance and entropy factorization with sharp constant (1 − ε)−1 attained
+on the 2-site Ising model, alternating-block gap λblock ≥ (1 − ε) min(λA , λB ), Cesi mixing
+ratio Cmix (ε) = (1 + ε)/(1 − ε), Weierstrass uniform multi-scale LSI/spectral-gap induction
+ρm ≥ (1 − 2ε0 /(1 − q))ρ0 > 0, doubling-scale dominance, and density-ratio perturbation comparison; (4) three sharp obstructions to complete analyticity: exact degree-parity Dobrushin
+thresholds and supercritical Bethe-tree phase coexistence at t = 5/8, m∗ = 4/5 (TVL ≥ 4/5
+for all L), exact Weak vs. Strong Spatial Mixing separation on the decorated binary tree
 −
 −(L−1)
-Mixing separation on the decorated binary tree TLext (unpinned |m+
-via
+TLext (unpinned |m+
+via Lipschitz constant 7605/31684 < 1/4 vs. pinned
 L − mL | ≤ 4
 pin
-Lipschitz constant 7605/31684 < 1/4 vs. pinned TVL ≥ 4/5), and exact Z2 plaquette-ladder
-holonomy conservation with weak-coupling O(1) midpoint jump ≥ 4/5 at tM = 1 − 1/(2M )
-alongside a non-compact discrete harmonic midpoint plateau 1/2; and (5) complete quantitative
-adjudication of Version 1’s 4D binomial shell sums, Cesi tail convergence, window exhaustion,
-Remark 5.2 pointwise variance failure (7/64 < 1/4), Remark 6.3 1/Nt scaling obstruction, and
-algebraic transfer-operator clustering-to-gap mechanics.
+TVL ≥ 4/5), and exact Z2 plaquette-ladder holonomy conservation with weak-coupling
+scaling-window O(1) midpoint jump ≥ 4/5 at tM = 1 − 1/(2M ) alongside a non-compact
+discrete harmonic midpoint plateau 1/2; and (5) complete quantitative adjudication of Version 1’s 4D binomial shell sums, Cesi tail convergence, finite-window exhaustion, Remark 5.2
+pointwise variance failure (7/64 < 1/4), Remark 6.3 1/Nt scaling obstruction, and Archimedean
+transfer-operator clustering-to-gap mechanics.
 
 1
 
@@ -67,9 +68,9 @@ complete analyticity (H-CA)∞ for four-dimensional SU (N ) lattice Yang–Mills
 peer-reviewed literature; establishing it remains an open problem directly tied to the continuum
 mass-gap program.
 2. Finite-window exhaustion (F-WIN). Any perturbative or multiscale weak-coupling mixing
-control valid only up to a finite volume threshold L ≤ L∗ (g0 ) is strictly exhausted by the
-thermodynamic limit L → ∞ (Theorem 6.2). Consequently, Version 1’s Theorem C cannot
-follow from any windowed condition (H-CA)win .
+control valid only up to a finite volume threshold L ≤ L∗ (g0 ) is structurally exhausted by
+the thermodynamic limit L → ∞ (Proposition 6.2(i) and Proposition 3.4(i)). Consequently,
+Version 1’s Theorem C cannot follow from any windowed condition (H-CA)win .
 3. Weak vs. Strong Spatial Mixing conflation. Complete analyticity in the sense of
 Dobrushin–Shlosman [5, 6] and Cesi’s entropy quasi-factorization [2] require Strong Spatial
 Mixing (SSM) uniformly over all pinned sub-volumes V ⊆ Λ, not merely Weak Spatial Mixing
@@ -145,32 +146,32 @@ No unconditional proof exists for 4D SU (N ) at
 arbitrary g0 ≤ g∗ ; replaced by unconditional
 finite-volume Dobrushin/SSM theory (Sections 2–3)
 and three obstructions (Section 5).
-Replaced by unconditional two-block overlapping
-variance/entropy factorization and Weierstrass
-multi-scale induction under explicit contraction εk
+Replaced by unconditional SSM-to-block contraction
+(Thm 4.2), two-block overlapping variance/entropy
+factorization, and Weierstrass multi-scale induction
 (Section 4).
 Replaced by unconditional SSM connected-covariance
-decay (Thm 3.3) and algebraic clustering-to-gap
-contrapositive on positive operators T = B ∗ B
-(Thm 6.2).
-Window exhaustion proved (Thm 6.2); replaced by
-unconditional Cauchy thermodynamic-limit
-convergence under weighted Dobrushin αr < 1
-(Thms 3.3–3.3).
+decay (Thm 3.3(iii)) and Archimedean
+clustering-to-gap contrapositive on positive operators
+T = B ∗ B (Prop. 6.2(v)).
+Window exhaustion recorded (Prop. 6.2(i)); replaced
+by unconditional Cauchy thermodynamic-limit
+convergence and Archimedean uniqueness under
+weighted Dobrushin αr < 1 (Thm 3.3(i)–(ii)).
 Unpinned profile datum removed; zero unaudited
 companion imports remain.
-Retained strictly as an exact Lie-group normalization
-ratio (1/2 for SU (2), 3/4 for SU (3); Thm 6.2), not a
-4D YM theorem.
-Exact law of total variance proved (Thm 6.2);
+Retained strictly as a verification remark for the
+Lie-group normalization ratio (1/2 for SU (2), 3/4 for
+SU (3); Prop. 6.2(vi)), not a 4D YM theorem.
+Exact law of total variance proved (Prop. 6.2(ii));
 pointwise inheritance failure witnessed explicitly by
-Var = 7/64 < 1/4 = Var(· | Y = 0) (Thm 6.2).
+Var = 7/64 < 1/4 = Var(· | Y = 0) (Prop. 6.2(iii)).
 Citation to Cesi [2] preserved; exact algebraic tail
 k0
-convergence ≤ 2Ak0 q 2 mechanized (Thm 6.1).
+convergence ≤ 2Ak0 q 2 mechanized (Thm 6.1(ii)).
 Preserved and sharpened via exact Nt -slice
 time-average variance vs. temporal zero-mode
-separation (Thm 6.2).
+separation (Prop. 6.2(iv)).
 
 Confirmed
 (algebraic)
@@ -201,8 +202,11 @@ theorem in Sections 2–6 is formulated and proved over an arbitrary linearly or
 or floating-point arithmetic. Exponential spatial weights enter purely algebraically via rdist(i,j)
 (r ≥ 1, corresponding to r = eθ in R), hyperbolic couplings enter via the exact rational parameter
 t = tanh(β) ∈ [0, 1), and operator-norm contractions enter in squared inner-product form
-∥PA PB v∥2µ ≤ ε2 ∥v∥2µ . All 66 headline theorems are machine-checked in standalone zero-Mathlib
-Lean 4.36.0 and mirrored one-to-one by an AST-audited zero-float Python/SymPy suite.
+∥PA PB v∥2µ ≤ ε2 ∥v∥2µ . All 71 headline theorems are machine-checked in standalone zero-Mathlib
+Lean 4.36.0 and mirrored one-to-one by an AST-audited zero-float Python/SymPy suite. Where
+a statement uses the Archimedean property to force a limit to zero (Theorems 3.3(ii) and
+Proposition 6.2(v)), we explicitly distinguish the finite-N algebraic bound valid over arbitrary
+ordered fields from the Archimedean conclusion mechanized over Q.
 
 2
 
@@ -227,12 +231,9 @@ Pn−1
 its i-th row sum by rowSum(A)i := n−1
 j=0 Aij , its matrix-vector product by (Av)i :=
 j=0 Aij vj ,
-P
-and its left row-vector product by (v ⊤ A)j := n−1
-v
-A
-.
-i=0 i ij
+Pn−1
+⊤
+and its left row-vector product by (v A)j := i=0 vi Aij .
 P
 
 Theorem 2.1 (Matrix-Power Nonnegativity and Dual Contraction; Lean 1.1–1.4). Let C ∈ Rn×n
@@ -248,33 +249,36 @@ multiplication (dobrushin_ l1_ left_ contraction ):
 n−1
 X
 
-n−1
-X
+⊤
+
+(δ C )j ≤ α
+k
 
 j=0
 
-i=0
+k
 
-(δ ⊤ C k )j ≤ αk
+n−1
+X
 
 δi .
+
+i=0
 
 Proof. Part (i) follows by induction on k from Iij ∈ {0, 1} and preservation of nonnegativity under
 matrix products. For (ii), exchanging finite sums gives
 n−1
 X n−1
 X
+j=0 l=0
 
 Ail Blj =
 
-j=0 l=0
-
 n−1
 X
+l=0
 
 Ail
-
-l=0
 
 n−1
 X
@@ -286,21 +290,22 @@ X
 
 j=0
 
-Ail β = rowSum(A)i · β ≤ αβ.
-
 l=0
 
-Part (iii) follows by induction on k using (ii) and rowSum(I)i = 1. For (iv), swapping sums gives
+4
+
+Ail β = rowSum(A)i · β ≤ αβ.
+
+Part (iii) follows by induction on k using (ii) and rowSum(I)i = 1. For (iv), swapping sums gives
 n−1
 X
 
 ⊤
 
 (δ C )j =
+k
 
 j=0
-
-k
 
 n−1
 X
@@ -312,29 +317,34 @@ i=0
 
 n−1
 X
-i=0
-
-4
 
 δi α = α
+
+i=0
+
 k
 
 k
 
 n−1
 X
-i=0
 
 δi .
 
-In Dobrushin’s comparison method [4, 12], the single-site discrepancy vector di := Pπ (ωi ̸= ωi′ )
+i=0
+
+In Dobrushin’s comparison method [4, 12], the single-site discrepancy vector di := Pπ (ωi ̸= ωi′ )
+of a Dobrushin-coupled (Gibbs-sampler fixed-point) coupling π between two finite-volume Gibbs
 ′
-of an optimal coupling π between two finite-volume Gibbs measures µτΛ and µτΛ satisfies the linear
-comparison inequality
+measures µτΛ and µτΛ satisfies the linear comparison inequality
 di ≤ (Cd)i + bi
+
 ∀ i ∈ Λ,
+
 (1)
-where bi ≥ 0 bounds the exterior single-site mismatch induced by τ ̸= τ ′ .
+
+where bi ≥ 0 bounds the exterior single-site mismatch induced by τ ̸= τ ′ . Theorem 2.5(iv) below
+derives (1) directly from the finite Gibbs-sampler fixed-point inequality.
 Theorem 2.2 (K-Step Iteration and Finite-Horizon Envelope; Lean 1.5–1.6). Assume Cij ≥ 0
 and (1) holds. Then for every K ∈ N and every i ∈ Λ (dobrushin_ iterate_ ineq ),
 di ≤
@@ -394,38 +404,38 @@ Hence (1 − α)M ≤ Mb . Dividing by 1 − α > 0 yields di ≤ M ≤ Mb /(1 �
 Setting Mb = 0 forces 0 ≤ di ≤ 0, hence di = 0.
 Theorem 2.4 (Resolvent Bound, Uniqueness, and Contraction; Lean 1.9–1.11). Let C ∈ Rn×n
 satisfy Cij ≥ 0 and rowSum(C)i ≤ α < 1.
-n×n
+5
+
+n×n
 (i) If D ∈ R≥0
 satisfies the right resolvent equation D = I + CD, then rowSum(D)i ≤ (1 − α)−1
 for all i (dobrushin_ neumann_ inverse_ rowsum ).
 
 (ii) Any two solutions D1 , D2 ∈ Rn×n of D = I + CD are identical: D1 = D2 (dobrushin_
 inverse_ unique ).
-
-5
-
-n×n
+n×n
 (iii) If D ∈ R≥0
 satisfies both D = I +DC and D = I +CD, and d obeys (1) with bj ≤ Mb (Mb ≥
 n (dobrushin_ observable_ tv_ contraction ),
 0), then for every oscillation vector δ ∈ R≥0
 n−1
 X
-i=0
 
 δi di ≤
+
+i=0
 
 n−1
 X n−1
 X
 
-δi Dij bj ≤
-
-i=0 j=0
-
 ∥δ∥1 Mb
 .
 1−α
+
+δi Dij bj ≤
+
+i=0 j=0
 
 Proof. For (i), let ri := rowSum(D)i ≥ 0. Summing Dij = Iij + l Cil Dlj over j gives ri = 1+(Cr)i ,
 so Theorem 2.3 with Mb = 1 yields ri ≤ (1 − α)−1 . For (ii), fix j and set ∆k := |D1,kj − D2,kj | ≥ 0;
@@ -441,7 +451,7 @@ P
 
 To connect (1) directly to observable expectations |µτΛ (f ) − µτΛ (f )|, we establish the exact
 finite-space TV–oscillation and path-interpolation bounds.
-Theorem 2.5 (TV–Oscillation and Path Coupling; Lean 1.12–1.14).
+Theorem 2.5 (TV–Oscillation, Path Coupling, and Fixed-Point Comparison; Lean 1.12–1.15).
 (i) (tv_ oscillation_ expectation_ bound ) Let µ, ν ∈ Rm satisfy x µx = x νx = 1 and let
 P
 f : {0, . . . , m − 1} → R obey mmin ≤ f (x) ≤ mmax . With TV(µ, ν) := 12 x |µx − νx |,
@@ -476,19 +486,20 @@ X
 
 πs f (ω (s) ) − f (ω ′(s) )
 
-s=0
-
 
 
 ≤
 
-n−1
-X
-i=0
+s=0
 
+n−1
 X
 
 δi
+
+i=0
+
+X
 
 πs .
 
@@ -496,16 +507,54 @@ X
 ′(s)
 s: ωi ̸=ωi
 
-Proof. For (i), set mid := (mmin + mmax )/2 and rad := (mmax − mmin )/2. Since x (µx − νx ) =
+(iv) (dobrushin_ gibbs_ fixed_ point_ comparison )
+m satisfies P π = 1, d := P π 1
+If π ∈ R≥0
+j
+s s
+s s ω (s) ̸=ω ′(s) , and at every site i the coupled
+j
+
+j
+
+single-site Gibbs update obeys
+di ≤
+
+m−1
+X
+s=0
+
+
+
+n−1
+X
+
+πs 
+
+j=0
+
+then (1) holds: di ≤ (Cd)i + bi for all i ∈ Λ.
+6
+
+
+
+Cij 1ω(s) ̸=ω′(s) + bi  ,
+j
+
+j
+
+Proof. For (i), set mid := (mmin + mmax )/2 and rad := (mmax − mmin )/2. Since x (µx − νx ) =
 0, replacing f (x) by f (x) − mid leaves the sum unchanged, and |f (x) − mid| ≤ rad gives
 P
 P
 | x (µx − νx )f (x)| ≤ rad x |µx − νx | = TV(µ, ν)(mmax − mmin ). For (ii), define the hybrid
 (k)
 configurations ηi := ωi′ if i < k and ωi if i ≥ k; then η (0) = ω, η (n) = ω ′ , and consecutive hybrids
-agree off site k (and coincide identically when ωk = ωk′ ), so the triangle inequality telescopes across
-k = 0, . . . , n − 1. Part (iii) applies the triangle inequality to the πs -weighted sum and exchanges
-the s- and i-summations.
+agree off site k (and coincide identically when ωk = ωk′ ), so the triangle inequality telescopes
+across k = 0, . . . , n − 1. Part (iii) applies the triangle inequality to the πs -weighted sum and
+P
+exchanges the s- and i-summations. Part (iv) splits the bi term using s πs = 1 and swaps the sP
+and j-summations to identify j Cij dj = (Cd)i .
 P
 
 Combining Theorem 2.5(iii) with Theorem 2.4(iii) at bj = 1τj ̸=τj′ ≤ 1 yields the exact
@@ -514,7 +563,7 @@ Combining Theorem 2.5(iii) with Theorem 2.4(iii) at bj = 1τj ̸=τj′ ≤ 1 yi
 Dobrushin Total-Variation Contraction estimate |µτΛ (f ) − µτΛ (f )| ≤
 ∥δ(f )∥1 /(1 − αDob ).
 
-6
+3
 
 −1
 i,j δi (I − C)ij 1τj ̸=τj′
@@ -522,8 +571,6 @@ i,j δi (I − C)ij 1τj ̸=τj′
 P
 
 ≤
-
-3
 
 Weighted Dobrushin Contraction, Strong Spatial Mixing, and
 Cauchy Thermodynamic Limits
@@ -585,7 +632,9 @@ Theorem 3.2 (Finite-Range Amplification and Pinning Stability; Lean 2.7–2.8).
 (i) (finite_ range_ dobrushin_ to_ ssm ) Suppose C ≥ 0 has finite range Rrange ∈ N (Cij = 0
 whenever dist(i, j) > Rrange ) and rowSum(C)i ≤ α. Then for every r ≥ 1,
 rowSum(Cr )i ≤ α rRrange .
-In particular, whenever α < 1, choosing any r > 1 with αrRrange < 1 certifies weighted
+7
+
+In particular, whenever α < 1, choosing any r > 1 with αrRrange < 1 certifies weighted
 Dobrushin exponential decay.
 V :=
 (ii) (ssm_ subvolume_ pinning_ stability ) For any unpinned sub-volume V ⊆ Λ, let Cij
@@ -602,9 +651,7 @@ Theorem 3.2(ii) pinpoints why the weighted Dobrushin condition implies Strong Sp
 arbitrary exterior vertices merely zeros rows and columns of C, strictly tightening the contraction.
 By contrast, Section 5 proves that Weak Spatial Mixing without the Dobrushin criterion fails
 precisely because pinning can destroy a bulk field cancellation.
-7
-
-Theorem 3.3 (Cauchy Limit Rate, Uniqueness, and Covariance Decay; Lean 2.9–2.11).
+Theorem 3.3 (Cauchy Limit Rate, Uniqueness, and Covariance Decay; Lean 2.9–2.11, 2.14).
 (i) (thermodynamic_ limit_ cauchy_ rate ) Let Λn ⊆ Λm be nested volumes and suppose that by
 ′ ) = Pm−1 w E (σ ) is a
 the DLR consistency equation the larger-volume expectation Em (τm
@@ -621,16 +668,16 @@ M
 .
 (1 − αr )rRn
 
-(ii) (thermodynamic_ limit_ boundary_ uniqueness ) For any C ≥ 0, r > 1, and ∆ ∈ R satisfying
-∆ ≤ C/rN for all N ∈ N, Bernoulli’s inequality (1 + (r − 1))N ≥ 1 + N (r − 1) yields the
-explicit algebraic vanishing rate
-∆≤
-
+(ii) (thermodynamic_ limit_ boundary_ uniqueness , thermodynamic_ limit_ boundary_ uniqueness_
+rat ) Over any linearly ordered field R, if C ≥ 0, r > 1, and ∆ ∈ R satisfies ∆ ≤ C/r N for
+all N ∈ N, Bernoulli’s inequality (1 + (r − 1))N ≥ 1 + N (r − 1) yields the explicit algebraic
+rate
 C
-1 + N (r − 1)
-
+∆≤
 ∀ N ∈ N.
-
+1 + N (r − 1)
+When R is Archimedean (mechanized unconditionally over Q for ∆ ≥ 0 in thermodynamic_
+limit_ boundary_ uniqueness_ rat ), choosing N > C/(∆(r − 1)) forces ∆ = 0.
 (iii) (ssm_ connected_ covariance_ decay ) Let p be a finite probability distribution on {0, . . . , m−1},
 let hcond (y) := E[f | Y = y] satisfy |hcond (y) − hcond (y ′ )| ≤ ∆L for all y, y ′ , and let g(y) ∈
 [gmin , gmax ]. Then
@@ -639,7 +686,8 @@ Covp (hcond , g) ≤
 ∆L .
 2
 Proof. For (i), write En (τn ) − s ws En (σs ) = s ws (En (τn ) − En (σs )) and apply the triangle
-inequality. For (ii), rN = (1+(r−1))N ≥ 1+N (r−1) > 0, so inverting preserves the bound. For (iii),
+inequality. For (ii), rN = (1+(r−1))N ≥ 1+N (r−1) > 0, so inverting preserves the bound; over Q,
+if ∆ > 0 then taking N = ⌊C/(∆(r−1))⌋+ +1 yields C < ∆(1+N (r−1)), a contradiction. For (iii),
 P
 P
 let µh := z pz hcond (z) and gmid := (gmin + gmax )/2. Since y py (hcond (y) − µh ) = 0, we have
@@ -655,20 +703,24 @@ Proposition 3.4 (Window Degradation and 4-Site Chain Certificate; Lean 2.12–2.
 (i) (dobrushin_ window_ degradation_ bound ) Under linear volume degradation α(L) = α0 + cL
 with c > 0, contraction α(L) < 1 holds if and only if L < (1 − α0 )/c, and fails (α(L) ≥ 1) for
 all L ≥ (1 − α0 )/c.
-(ii) (chain4_ exact_ green_ matrix ) For the 4-site nearest-neighbor chain with coupling c = 1/3
+
+8
+
+(ii) (chain4_ exact_ green_ matrix ) For the 4-site nearest-neighbor chain with coupling c = 1/3
 (αDob = 2/3 < 1), the exact Green’s matrix D = (I − C)−1 has denominator 55 = F10 :
 0
-
-1 1
+1
+1
 C= 
 3 0
 0
-
 
 1
 0
 1
 0
+
+
 
 0
 1
@@ -683,9 +735,9 @@ C= 
 0
 
 63 24 9 3
-
-1 24 72 27 9 
 
+1 
+24 72 27 9 
 D=
 ,
 
@@ -694,28 +746,14 @@ D=
 
 
 
-
-
 
+
+
 
 satisfying D = I + CD = I + DC, row sums (9/5, 12/5, 12/5, 9/5) ≤ 3 = (1 − 2/3)−1 , exact
 endpoint decay D0,3 = 3/55, and weighted contraction αr = 8/9 at r = 4/3 across all 15
 nonempty sub-volumes V ⊆ {0, 1, 2, 3}.
-
-4
-
-Overlapping Block-Dynamics Spectral-Gap and Entropy Induction
-
-We now establish the Martinelli–Olivieri [15, 16, 14] and Cesi [2] overlapping two-block variance,
-spectral-gap, and entropy quasi-factorization induction completely algebraically over any linearly
-m be a finite probability distribution (Pm−1 µ = 1), with weighted
-ordered field R. Let µ ∈ R≥0
-x=0 x
-P
-inner product ⟨f, g⟩µ := x µx f (x)g(x), squared L2 (µ) norm ∥f ∥2µ := ⟨f, f ⟩µ , expectation Eµ [f ] :=
-8
-
-(a) Exact 4-site chain D = (I − C)−1 (c = 1/3)
+(a) Exact 4-site chain D = (I − C)−1 (c = 1/3)
 
 (b) Uniform-in-volume Cesi multi-scale induction
 
@@ -728,9 +766,7 @@ m−1
 Exact Green entry D0, j = (I − C)−1
 0, j
 
-10
-
-0
+100
 
 63/55
 
@@ -749,9 +785,7 @@ Cumulative degradation ∏ Cmix(εk)
 
 Green's matrix entry / bound (log scale)
 
-10
-
-1
+101
 
 1.5
 1.4
@@ -807,7 +841,20 @@ Dobrushin exponential envelopes (1 − αr )−1 r−j (Theorem 3.1). (b) Volume
 −2k )
 scale product m−1
 k=0 Cmix (εk ) under geometric (εk = 10 2 ) and doubling-scale (εk = 10 (3/2)
-schedules, staying strictly below the Weierstrass uniform ceiling 5/3 (Theorem 4.3).
+schedules, staying strictly below the Weierstrass uniform ceiling 5/3 (Theorem 4.4).
+
+4
+
+Overlapping Block-Dynamics Spectral-Gap and Entropy Induction
+
+We now establish the Martinelli–Olivieri [15, 16, 14] and Cesi [2] overlapping two-block variance,
+spectral-gap, and entropy quasi-factorization induction completely algebraically over any linearly
+m be a finite probability distribution (Pm−1 µ = 1), with weighted
+ordered field R. Let µ ∈ R≥0
+x=0 x
+P
+inner product ⟨f, g⟩µ := x µx f (x)g(x), squared L2 (µ) norm ∥f ∥2µ := ⟨f, f ⟩µ , expectation Eµ [f ] :=
+P
 2
 2
 2
@@ -815,15 +862,18 @@ schedules, staying strictly below the Weierstrass uniform ceiling 5/3 (Theorem 4
 x µx f (x), and variance Varµ (f ) := ∥f − Eµ [f ]∥µ . Note that Cauchy–Schwarz ⟨f, g⟩µ ≤ ∥f ∥µ ∥g∥µ
 2
 holds algebraically over every ordered field R by minimizing ∥tf − g∥µ ≥ 0 (proved in innerP_
-
-P
-
 cauchy_schwarz).
-
 Let Λ = A ∪ B be covered by two overlapping blocks with conditional-expectation projections
-PA , PB : Rm → Rm that are self-adjoint (⟨PX u, v⟩µ = ⟨u, PX v⟩µ ) and idempotent (PX2 = PX ).
-Restricting to the mean-zero subspace L20 (µ), the conditional boundary-influence contraction
-condition reads in square-root-free form:
+PA , PB : Rm → Rm that are self-adjoint (⟨PX u, v⟩µ = ⟨u, PX v⟩µ ), idempotent (PX2 = PX ),
+and fix constant functions (PA 1 = 1, PB 1 = 1). Note that PX 1 = 1 together with selfadjointness ensures invariance of the mean-zero subspace L20 (µ) := {v ∈ Rm : Eµ [v] = 0}, because
+Eµ [PX v] = ⟨1, PX v⟩µ = ⟨PX 1, v⟩µ = Eµ [v] (expectP_proj_eq). Without PB 1 = 1, a self-adjoint
+projection need not preserve L20 (µ) (for instance, on m = 2, µ = (1/2, 1/2), PA = PB = diag(1, 0)
+obeys (4) on L20 (µ) at ε = 3/4, yet f = (1, −1) ∈ L20 (µ) violates the cross-bound because
+PB f = (1, 0) ∈
+/ L20 (µ)). On L20 (µ), the conditional boundary-influence contraction condition reads
+9
+
+in square-root-free form:
 ∥PA (PB v)∥2µ ≤ ε2 ∥v∥2µ
 
 ∀ v ∈ L20 (µ),
@@ -832,9 +882,9 @@ condition reads in square-root-free form:
 
 (4)
 
-Theorem 4.1 (Two-Block Variance and Spectral-Gap Factorization; Lean 3.1–3.5). Let PA , PB
-be self-adjoint idempotent operators on L2 (µ) satisfying (4) with 0 ≤ ε < 1. Then for every
-f ∈ L20 (µ):
+Theorem 4.1 (Two-Block Variance and Spectral-Gap Factorization; Lean 3.1–3.5). Let PA , PB be
+self-adjoint idempotent operators on L2 (µ) with PB 1 = 1 (as holds for all conditional expectations)
+satisfying (4) with 0 ≤ ε < 1. Then for every f ∈ L20 (µ):
 (i) (projection_ pythagoras ) ∥f ∥2µ = ∥f − PX f ∥2µ + ∥PX f ∥2µ for X ∈ {A, B};
 (ii) (projection_ cross_ bound ) 2⟨PA f, PB f ⟩µ ≤ ε ∥PA f ∥2µ + ∥PB f ∥2µ ;
 
@@ -859,12 +909,12 @@ i.e. λblock ≥ (1 − ε) min(λA , λB ) (and ≥ 1−ε
 2 min(λA , λB ) for the averaged form 2 (EA + EB )).
 
 Proof. For (i), expanding ∥f − PX f ∥2µ = ∥f ∥2µ − 2⟨f, PX f ⟩µ + ∥PX f ∥2µ and using ⟨f, PX f ⟩µ =
-⟨PX f, PX f ⟩µ = ∥PX f ∥2µ gives Pythagoras. For (ii), self-adjointness and idempotence give
-⟨PA f, PB f ⟩µ = ⟨PA f, PA PB (PB f )⟩µ . Applying Cauchy–Schwarz and (4) to v = PB f yields
+⟨PX f, PX f ⟩µ = ∥PX f ∥2µ gives Pythagoras. For (ii), since PB is self-adjoint and PB 1 = 1,
+Eµ [PB f ] = ⟨1, PB f ⟩µ = ⟨PB 1, f ⟩µ = Eµ [f ] = 0, so v := PB f ∈ L20 (µ). Self-adjointness and
+idempotence give ⟨PA f, PB f ⟩µ = ⟨PA f, PA PB (PB f )⟩µ . Applying Cauchy–Schwarz and (4) to
+v = PB f ∈ L20 (µ) yields
 ⟨PA f, PB f ⟩2µ ≤ ∥PA f ∥2µ ∥PA PB (PB f )∥2µ ≤ ε2 ∥PA f ∥2µ ∥PB f ∥2µ .
-9
-
-Multiplying by 4 and using the AM–GM identity 4ab ≤ (a + b)2 gives (2⟨PA f, PB f ⟩µ )2 ≤
+Multiplying by 4 and using the AM–GM identity 4ab ≤ (a + b)2 gives (2⟨PA f, PB f ⟩µ )2 ≤
 ε2 (∥PA f ∥2µ + ∥PB f ∥2µ )2 ; since the right-hand side is nonnegative, 2⟨PA f, PB f ⟩µ ≤ ε(∥PA f ∥2µ +
 ∥PB f ∥2µ ). For (iii), set c := (1 + ε)−1 > 0 and expand
 2
@@ -890,7 +940,43 @@ where the second line uses ⟨f, PX f ⟩µ = ∥PX f ∥2µ and the third line 
 ∥f − PA f ∥2µ + ∥f − PB f ∥2µ = 2∥f ∥2µ − (∥PA f ∥2µ + ∥PB f ∥2µ ) ≥ (1 − ε)∥f ∥2µ ; dividing by 1 − ε > 0
 establishes (5). Part (v) multiplies (5) by (1 − ε)λmin > 0 and applies the block Poincaré
 bounds.
-Theorem 4.2 (Exact Sharpness on the 2-Site Ising Model; Lean 3.6, 3.14). On the 4-state
+Crucially, the L20 (µ) contraction hypothesis (4) is derived directly from Strong Spatial Mixing
+ratio-mixing on the overlap kernel K representing PA PB , connecting Pillar 1 to Pillar 2 without
+circular assumptions.
+Theorem 4.2 (SSM Density-Mixing Bridge to Two-Block Spectral Gap; Lean 3.15–3.16). Let
+m be a finite probability distribution (P µ = 1), and let K ∈ Rm×m be a kernel satisfying
+µ ∈ R≥0
+x x
+the Strong Spatial Mixing density ratio-mixing bound
+|K(x, y) − µ(y)| ≤ ε µ(y)
+
+∀ x, y ∈ {0, . . . , m − 1},
+10
+
+ε ≥ 0.
+
+(6)
+
+(i) (ssm_ density_ mixing_ implies_ block_ contraction ) For every mean-zero observable v ∈
+L20 (µ),
+∥Kv∥2µ ≤ ε2 ∥v∥2µ .
+(ii) (ssm_ kernel_ two_ block_ spectral_ gap ) If PA , PB are self-adjoint idempotent conditional
+expectations (PB 1 = 1) whose composition PA PB is represented by K obeying (6) with
+0 ≤ ε < 1, and blocks A, B satisfy Poincaré inequalities with λA , λB ≥ λmin > 0, then (4)
+holds automatically and every f ∈ L20 (µ) obeys (1 − ε)λmin ∥f ∥2µ ≤ EA + EB .
+Proof. For (i), because y µy vy = 0, we have (Kv)x = y (K(x, y) − µy )vy for every x. Taking
+P
+absolute values and applying (6) yields |(Kv)x | ≤ ε y µy |vy |. Squaring both sides and applying
+P
+algebraic Cauchy–Schwarz (innerP_cauchy_schwarz) to 1 and |v| gives ( y µy |vy |)2 = ⟨1, |v|⟩2µ ≤
+P
+∥1∥2µ ∥|v|∥2µ = ∥v∥2µ , since y µy = 1 and |vy |2 = vy2 . Hence (Kv)2x ≤ ε2 ∥v∥2µ for every x; averaging
+against µx ≥ 0 yields ∥Kv∥2µ ≤ ε2 ∥v∥2µ . Part (ii) feeds (i) directly into Theorem 4.1(v).
+P
+
+P
+
+Theorem 4.3 (Exact Sharpness on the 2-Site Ising Model; Lean 3.6, 3.14). On the 4-state
 configuration space {(++), (+−), (−+), (−−)} with 2-site symmetric Ising measure µε = 14 (1 +
 ε, 1 − ε, 1 − ε, 1 + ε) (ε = tanh β ∈ [0, 1)), the conditional expectation matrices P1 f = E[f | σ2 ]
 and P2 f = E[f | σ1 ] are
@@ -943,7 +1029,8 @@ P2 = 
 1+ε
 Then spec(P1 P2 ) = {1, ε2 , 0, 0}, spec I − 21 (P1 +P2 ) = {0, 1−ε
 2 , 2 , 1}, and the total magnetization
-observable f (σ1 , σ2 ) = σ1 + σ2 = (2, 0, 0, −2)⊤ satisfies Eµε [f ] = 0, ∥f ∥2µε = 2(1 + ε), ∥f −
+⊤
+observable f (σ1 , σ2 ) = σ1 + σ2 = (2, 0, 0, −2) satisfies Eµε [f ] = 0, ∥f ∥2µε = 2(1 + ε), ∥f −
 P1 f ∥2µε = ∥f − P2 f ∥2µε = 1 − ε2 , attaining exact equality in (5) for every ε ∈ [0, 1) (two_ block_
 factorization_ sharpness ):
 
@@ -956,8 +1043,11 @@ factorization_ sharpness ):
 ∥f − P1 f ∥2µε + ∥f − P2 f ∥2µε .
 1−ε
 
-At ε = 1/3, P1 P2 f = 19 f and the symmetrized two-block gap equals λsym = (1 − 1/3)/2 = 1/3
-(block_ overlap_ spectral_ gap_ 2site_ exact ).
+At ε = 1/3, P1 1 = P2 1 = 1, the overlap kernel K = P1 P2 attains the exact SSM ratio-mixing
+equality |K(x, y) − µε (y)| = ε µε (y) for all x, y, the exact ε2 = 1/9 eigenvector of P1 P2 is σ2 =
+(1, −1, 1, −1)⊤ (P1 P2 σ2 = 19 σ2 ), while P1 P2 f = ε(1 + ε)σ2 = 49 σ2 satisfies ∥P1 P2 f ∥2µε = 19 ∥P2 f ∥2µε ,
+and the symmetrized two-block gap equals λsym = (1 − 1/3)/2 = 1/3 (block_ overlap_ spectral_
+gap_ 2site_ exact ).
 We next formalize the entropy quasi-factorization step and the transcendental-free Weierstrass
 induction that turns summable scale mixing errors εk into volume-uniform spectral-gap and
 log-Sobolev constants. Define the Cesi mixing ratio
@@ -968,7 +1058,7 @@ Cmix (ε) :=
 
 (0 ≤ ε < 1).
 
-Theorem 4.3 (Entropy Quasi-Factorization and Multi-Scale Induction; Lean 3.7–3.13).
+Theorem 4.4 (Entropy Quasi-Factorization and Multi-Scale Induction; Lean 3.7–3.13).
 (i) (two_ block_ entropy_ factorization ) If a global entropy Etot satisfies the martingale tower
 identities Etot = EA + HA = EB + HB and conditional quasi-subadditivity HA + HB ≤
 (1 + ε)Etot (ε < 1), then Etot ≤ (1 − ε)−1 (EA + EB ).
@@ -980,11 +1070,13 @@ identities Etot = EA + HA = EB + HB and conditional quasi-subadditivity HA + HB 
 = 1 − 1+ε
 Cmix is increasing on [0, 1).
 
+11
+
 −1
 
 , and
 
-(iii) (weierstrass_ product_ lower_ bound ) For every sequence b : N → R with 0 ≤ bk ≤ 1 and
+(iii) (weierstrass_ product_ lower_ bound ) For every sequence b : N → R with 0 ≤ bk ≤ 1 and
 every m ∈ N,
 1−
 
@@ -1002,9 +1094,7 @@ Y
 
 k=0
 
-10
-
-(iv) (cmix_ finite_ product_ uniform_ bound ) If 0 ≤ εk < 1 and
+(iv) (cmix_ finite_ product_ uniform_ bound ) If 0 ≤ εk < 1 and
 Qm−1
 −1
 k=0 Cmix (εk ) ≤ (1 − S) .
@@ -1021,15 +1111,15 @@ constants ρk > 0 obeys the single-scale Cesi recursion ρ−1
 (i.e. ρk ≤
 k+1 ≤ Cmix (εk )ρk
 2ε0
-Cmix (εk )ρk+1 ) with 0 ≤ εk ≤ ε0 q k , 0 ≤ q < 1, and S∗ := 1−q
-< 1. Then for all scales
+k
+Cmix (εk )ρk+1 ) with 0 ≤ εk ≤ ε0 q , 0 ≤ q < 1, and S∗ := 1−q < 1. Then for all scales
 m ∈ N:
-
 
+
 2ε0
-ρm ≥ 1 −
 ρ0 > 0.
-(6)
+(7)
+ρm ≥ 1 −
 1−q
 (vi) (doubling_ scale_ superexponential_ dominance ) Along doubling box lengths Lk = 2k with
 k
@@ -1042,31 +1132,35 @@ Eµ1 [g] ≥ (1 − ε)Eµ0 [g],
 certifying the exact spectral-gap perturbation ratio Cmix (ε) = (1 + ε)/(1 − ε).
 Proof. Part (i) adds the two tower identities to get 2Etot ≤ EA + EB + (1 + ε)Etot and divides
 by 1 − ε > 0. Part (ii) is direct field algebra. Part (iii) proceeds by induction on m: (1 −
-Pm−1
 Pm
 Pm−1
 Pm
+Pm−1
 2εk
 k=0 bk + bm
 k=0 bk . For (iv), let bk := 1+εk ∈ [0, 1);
 k=0 bk )(1 − bm ) = 1 −
 k=0 bk ≥ 1 −
 Qm−1
-Qm−1
 Q
-by (ii) Cmix (εk )(1 − bk ) = 1, so k=0 Cmix (εk ) · k=0 (1 − bk ) = 1, and (iii) gives m−1
+Q
+by (ii) Cmix (εk )(1 − bk ) = 1, so m−1
+and (iii) gives m−1
+k=0 Cmix (εk ) ·
+k=0 (1 − bk ) = 1, Q
 k=0 (1 −
-Qm−1
+m−1
 bk ) ≥ 1 − S > 0. For (v), induction on the recursion gives ρ0 ≤ ( k=0 Cmix (εk ))ρm , while
-Pm−1 2εk
+P
 Pm−1 k
+m−1 2εk
 2ε0
 k
 k=0 1+εk ≤ 2ε0
-k=0 q ≤ 1−q < 1, so (iv) yields (6). Part (vi) uses k + 1 ≤ 2 and antitonicity
+k=0 q ≤ 1−q < 1, so (iv) yields (7). Part (vi) uses k + 1 ≤ 2 and antitonicity
 of (1/r)j . For (vii), minimizing Eµ1 [(f − c)2 ] at c = Eµ1 [f ] gives Varµ1 (f ) ≤ Eµ1 [(f − Eµ0 [f ])2 ] ≤
 (1 + ε) Varµ0 (f ), and µ1 ≥ (1 − ε)µ0 gives Eµ1 [g] ≥ (1 − ε)Eµ0 [g].
-Figure 1(b) illustrates (6) for ε0 = 1/10, q = 1/2, where S∗ = 2/5 and the cumulative
+Figure 1(b) illustrates (7) for ε0 = 1/10, q = 1/2, where S∗ = 2/5 and the cumulative
 degradation across arbitrarily many scales remains bounded by (1 − 2/5)−1 = 5/3.
 
 5
@@ -1096,20 +1190,21 @@ tanh(β(S + 1)) − tanh(β(S − 1)) .
 
 By oddness and concavity of tanh on [0, ∞), the maximum over S depends strictly on the parity
 of ∆:
-• For odd ∆ (e.g. ∆ = 3: honeycomb lattice, K4 , or the 3-regular Cayley/Bethe tree), ∆ − 1 is
+12
+
+• For odd ∆ (e.g. ∆ = 3: honeycomb lattice, K4 , or the 3-regular Cayley/Bethe tree), ∆ − 1 is
 even, so S = 0 is achieved by a balanced neighbor assignment; hence Cij (t) = tanh(β) = t
 and αDob (t) = ∆t, crossing 1 sharply at the exact rational threshold tDob
 = 1/∆.
 c
-11
-
-• For even ∆ (e.g. ∆ = 2 on the 1D chain/cycle CN , or ∆ = 4 on Z2 ), ∆ − 1 is odd, so
+• For even ∆ (e.g. ∆ = 2 on the 1D chain/cycle CN , or ∆ = 4 on Z2 ), ∆ − 1 is odd, so
 t
 ∆t
 |S| ≥ 1 with optimum at S = ±1; hence Cij (t) = 12 tanh(2β) = 1+t
 2 and αDob (t) = 1+t2 . At
 2t
-∆ = 2, αDob (t) = 1+t2 < 1 for all t ∈ [0, 1) (reflecting the absence of phase transitions in
+∆ = 2, αDob (t) = 1+t
+2 < 1 for all t ∈ [0, 1) (reflecting the absence of phase transitions in
 √
 1D), whereas at ∆ = 4 (Z2 ) αDob (t) crosses 1 at t = 2 − 3 (and already equals 6/5 > 1 at
 t = 1/3).
@@ -1130,7 +1225,7 @@ m+
 m−
 0 = −1.
 
-(7)
+(8)
 
 Theorem 5.1 (Dobrushin Threshold and Bethe Phase Coexistence; Lean 4.1–4.5).
 (i) (ising_ odd_ degree_ dobrushin_ threshold ,
@@ -1185,12 +1280,12 @@ L ≤ (2t) .
 For (iii), at t = 5/8 and m∗ = 4/5, tm∗ = 1/2 so F5/8 (4/5) = 1/(1 + 1/4) = 4/5. For any
 m ∈ [4/5, 1],
 
-5
 4
 5
 (5m − 4)(16 − 5m)
-≥ 0,
+5
 2tm − m∗ (1 + t2 m2 ) = m − − m2 =
+≥ 0,
 4
 5 16
 80
@@ -1214,17 +1309,19 @@ and attach to each internal vertex v two auxiliary partner leaves wv,1 , wv,2 co
 same ferromagnetic bond β (and zero external field on the partner leaves).
 • Unpinned full volume TLext (regular boundary on ∂TL ): Summing over the free partner
 spins σwv,1 , σwv,2 ∈ {−1, +1} produces a state-independent factor (2 cosh β)2 , leaving the
-2t
+13
+
+2t
 binary tree with uniform external field h = 2β (tanh h = u := 1+t
 The exact root
 2 ).
 magnetization recursion is
+
 mk+1 = Ht (mk ) :=
 
 u(1 + t2 m2k ) + 2tmk
 ,
 (1 + t2 m2k ) + 2utmk
-12
 
 u=
 
@@ -1232,45 +1329,45 @@ u=
 .
 1 + t2
 
-(8)
+(9)
 
-• Pinned sub-volume V = TL : Pinning all partner leaves to σwv,1 = σwv,2 = −1 adds
+• Pinned sub-volume V = TL : Pinning all partner leaves to σwv,1 = σwv,2 = −1 adds
 −2βσv to the Hamiltonian at every internal vertex v, cancelling the external field +2βσv
 identically and reducing the conditional specification on V = TL to the zero-field supercritical
-recursion (7)!
+recursion (8)!
 Theorem 5.2 (Exact Weak vs. Strong Spatial Mixing Separation; Lean 4.6–4.9). Let t ∈ [0, 1)
 2t
 and u = 1+t
 2.
 (i) (decorated_ tree_ unpinned_ positivity ) For every m ∈ [−1, 1], 0 ≤ Ht (m) ≤ 1.
 (ii) (decorated_ tree_ unpinned_ exact_ lipschitz ) For all m1 , m2 ∈ [0, 1],
+Ht (m1 ) − Ht (m2 ) =
+
 2t(1 − u2 )(1 − t2 m1 m2 )(m1 − m2 )
 
 ,
 1 + 2utm1 + t2 m21 1 + 2utm2 + t2 m22
 
-Ht (m1 ) − Ht (m2 ) =
-
-(9)
+(10)
 
 so |Ht (m1 ) − Ht (m2 )| ≤ 2t(1 − u2 )|m1 − m2 |.
 (iii) (decorated_ tree_ wsm_ exponential_ decay , wsm_ does_ not_ imply_ ssm_ separation ) Setting
 t = 5/8 (so u = 80/89), the exact Lipschitz constant obeys
-5
+2t(1 − u2 ) =
+
 6400
-2t(1 − u ) =
+5
 1−
 4
 7921
-2
-
 
 
 
 
+=
+
 7605
 1
-=
 <
 31684
 4
@@ -1279,34 +1376,33 @@ t = 5/8 (so u = 80/89), the exact Lipschitz constant obeys
 
 316
 79
-margin
-.
 =
+.
 31684
 7921
 
+
+margin
 
 Consequently, for every depth L ≥ 1, the unpinned decorated tree obeys exponential Weak
 Spatial Mixing
  L−1
 1
++,unpin
 −,unpin
-m+,unpin
-−
-m
+mL
+− mL
 ≤
 ,
-L
-L
 4
 while simultaneously the pinned sub-volume V = TL suffers persistent phase coexistence with
 +,pin
 1
-) ≥ 4/5 for all L ≥ 1.
 TVpin
 − m−,pin
-L
+) ≥ 4/5 for all L ≥ 1.
 L = 2 (mL
+L
 Proof. For (i), the denominator equals (1 + utm)2 + (1 − u2 )t2 m2 > 0 since 0 ≤ u < 1 and
 ut|m| < 1. The numerator factors identically as u(1 + m)(1 + t2 m) ≥ 0 for all m ∈ [−1, 1], while
 denominator minus numerator factors as (1 − u)(1 − tm)2 ≥ 0; hence Ht ([−1, 1]) ⊆ [0, 1]. For (ii),
@@ -1327,7 +1423,19 @@ absolute values proves (ii). For (iii), L = 1 lands inside [0, 1] by (i), so |m+
 1 − m1 | ≤ 1 = 4 , and
 each subsequent step contracts by at most 7605/31684 < 1/4. The pinned lower bound follows
 immediately from Theorem 5.1(iii).
-Table 2: Exact rational comparison of unpinned Weak Spatial Mixing vs. pinned Strong Spatial
+
+5.3
+
+Obstruction C: Gauge-Holonomy and Non-Compact Interface Obstructions
+
+top
+Consider an L-plaquette Z2 lattice gauge ladder ΛL = [0, L]×[0, 1] with horizontal links ubot
+k , uk ∈
+{−1, +1} (k = 0, . . . , L − 1), vertical rungs v0 , . . . , vL ∈ {−1, +1}, plaquette holonomies Pk :=
+
+14
+
+Table 2: Exact rational comparison of unpinned Weak Spatial Mixing vs. pinned Strong Spatial
 Mixing failure on the decorated binary tree TLext at t = 5/8 (u = 80/89; Theorem 5.2, verified in
 suite_4_complete_analyticity_obstructions).
 L
@@ -1379,18 +1487,13 @@ Floor m∗
 4/5
 4/5
 
-13
-
-Dobrushin
+Dobrushin
 Unique
 
 2.5
 
 WSM
 only
-
-(b) Exact WSM vs. SSM separation at t = 5/8
-100
 
 Phase
 Coexistence
@@ -1405,6 +1508,9 @@ Witness t = 5/8
 Δ = 2 (1D): 2t/(1 + t 2) < 1
 
 0.5
+
+(b) Exact WSM vs. SSM separation at t = 5/8
+100
 
 Δ = 3 (Bethe): 3t (crosses at t = 1/3)
 Δ = 4 (ℤ 2): 4t/(1 + t 2)
@@ -1475,27 +1581,24 @@ Tree depth L
 
 Coupling parameter t = tanh(β)
 
-Figure 2: Obstructions A and B to Complete Analyticity. (a) Exact degree-parity Dobrushin
-∆ (t) for ∆ = 2, 3, 4, separating Dobrushin uniqueness (t < 1/3), non-Dobrushin WSM
-curves αDob
-(1/3 ≤ t ≤ 1/2), and Bethe phase coexistence (t > 1/2; witness t = 5/8, m∗ = 4/5). (b) Exact
-WSM vs. SSM separation at t = 5/8 on TLext (Theorem 5.2): unpinned regular sensitivity decays
-faster than 4−(L−1) while pinned sensitivity stays ≥ 4/5 for all L.
+Figure 2: Obstructions A and B to Complete Analyticity. (a) Exact degree-parity Dobrushin curves
+∆ (t) for ∆ = 2, 3, 4, separating Dobrushin uniqueness (t < 1/3), non-Dobrushin exponential
+αDob
+WSM (1/3 ≤ t < 1/2, with polynomial decay at t = 1/2), and Bethe phase coexistence (t > 1/2;
+witness t = 5/8, m∗ = 4/5). (b) Exact WSM vs. SSM separation at t = 5/8 on TLext (Theorem 5.2):
+unpinned regular sensitivity decays faster than 4−(L−1) while pinned sensitivity stays ≥ 4/5 for
+all L.
 
-5.3
+15
 
-Obstruction C: Gauge-Holonomy and Non-Compact Interface Obstructions
-
-top
-Consider an L-plaquette Z2 lattice gauge ladder ΛL = [0, L]×[0, 1] with horizontal links ubot
-k , uk ∈
-{−1, +1} (k = 0, . . . , L − 1), vertical rungs v0 , . . . , vL ∈ {−1, +1}, plaquette holonomies Pk :=
-PL−1
-top
+top
+L−1
 ubot
 k vk+1 uk vk , and Wilson action S = −β
 k=0 Pk (t = tanh β). Fixing the boundary links on
 ∂ΛL prescribes the global boundary Wilson loop
+
+P
 
 W∂ΛL := v0 vL
 
@@ -1561,12 +1664,9 @@ L − ⟨P0 ⟩L =
 midpoint rung vM (distance M from both boundaries) satisfies ⟨vM ⟩+
 2M = 1+t2M and ⟨vM ⟩2M =
 0.
-
-14
-
-(iv) (weak_ coupling_ o1_ holonomy_ obstruction ) For every separation M ≥ 1, at the weak cou1
-∈ (0, 1), flipping the single distant link v2M induces a uniform O(1)
+(iv) (weak_ coupling_ o1_ holonomy_ obstruction ) For every separation M ≥ 1, at the weak cou1
 pling tM := 1 − 2M
+∈ (0, 1), flipping the single distant link v2M induces a uniform O(1)
 midpoint holonomy jump:
 −
 ⟨vM ⟩+
@@ -1576,15 +1676,15 @@ midpoint holonomy jump:
 4
 M
 ≥ .
-2M
 5
-1 + tM
+1 + t2M
+M
 
 discrete
 massless chain
 (v) (noncompact_ harmonic_ interface_ obstruction ) On the non-compact
-
 
+
 k
 k
 {0, . . . , 2M } (M ≥ 1), the harmonic profile hk := 2M bR + 1 − 2M bL solves 2hk+1 =
@@ -1603,17 +1703,22 @@ Then
 4
 5(2s) − 4(1 + s2 ) = 2(2s − 1)(2 − s) ≥ 0 =⇒
 ≥ .
-1 + s2
+2
+1+s
 5
 Part (v) is direct verification on hk . All ladder expectations are additionally cross-checked by bruteforce enumeration over all 2L plaquette configurations for L ∈ {2, 4, 6, 8} in suite_4_complete_
 analyticity_obstructions (giving exact shifts at t = 3/5: ∆2 = 15/17, ∆4 = 3375/12002,
 ∆6 = 759375/7612787, ∆8 = 170859375/4767026372).
-Theorem 5.3 isolates two structural requirements that Version 1’s weak-coupling (H-CA)
-conflated: (a) in a weak-coupling scaling regime 1 − t ∼ 1/L, non-local Gauss-law holonomies
-transmit O(1) shifts across the entire volume unless one restricts to gauge-invariant observables at
-fixed coupling β with a uniform compact-group mass gap; and (b) without compactness of the
-target manifold/group, harmonic zero-modes prevent spatial decay at any distance (Figure 3).
-(b) Exact ℤ2 ladder plaquette sensitivity ΔL(t)
+Theorem 5.3 isolates two distinct mechanisms that Version 1’s weak-coupling (H-CA) conflated:
+(a) whereas at any fixed coupling t < 1 the 2D Z2 ladder decays exponentially as tM , in a
+weak-coupling scaling window 1 − t ∼ 1/L (the scaling regime relevant to continuum limits where
+correlation lengths grow with box size), non-local Gauss-law holonomies transmit O(1) shifts
+across the entire volume unless one separately controls gauge-invariant observables with a uniform
+compact-group mass gap; and (b) without compactness of the target manifold/group, harmonic
+zero-modes prevent spatial decay at any distance (Figure 3).
+16
+
+(b) Exact ℤ2 ladder plaquette sensitivity ΔL(t)
 
 (a) Gauge-holonomy & non-compact midpoint obstructions
 
@@ -1638,6 +1743,11 @@ Fixed coupling t = 3/5 (exponential decay)
 
 0.2
 
+t→1
+
+L = 4 ( lim− ΔL = 2/4)
+t→1
+
 Plaquette shift ΔL(t) = ⟨P0⟩L+ − ⟨P0⟩L−
 
 +
@@ -1646,13 +1756,6 @@ Midpoint holonomy shift ⟨vM⟩2M
 − ⟨vM⟩2M
 
 1.0
-
-0.0
-
-t→1
-
-L = 4 ( lim− ΔL = 2/4)
-t→1
 
 L = 6 ( lim− ΔL = 2/6)
 t→1
@@ -1670,6 +1773,8 @@ t→1
 0.4
 
 0.2
+
+0.0
 
 0.0
 2.5
@@ -1690,11 +1795,11 @@ t→1
 
 0.0
 
-Midpoint separation M = L/2
-
 0.2
 
 0.4
+
+Midpoint separation M = L/2
 
 0.6
 
@@ -1718,9 +1823,7 @@ Adjudication of Version 1 Lemmas and Master Synthesis
 
 We finally mechanize the surviving algebraic components of Version 1 alongside the exact negative
 remarks and our two master synthesis theorems.
-15
-
-Theorem 6.1 (4D Binomial Shell Bound and Cesi Tail; Lean 5.1–5.3).
+Theorem 6.1 (4D Binomial Shell Bound and Cesi Tail; Lean 5.1–5.3).
 (i) (binomial_ 4d_ shell_ sum_ bound , dobrushin_ 4d_ exponential_ threshold ) For all q ∈ [0, 1)
 and N ∈ N,
 (1 − q)
@@ -1787,18 +1890,17 @@ k0
 
 j=0
 r+d r
-r+d+1
 Proof. For (i), let Sd (N ) := N
+q . Pascal’s identity r+d+1
+− r−1+d+1
 = r+d
 yields
-− r−1+d+1
 r=0
-d q . Pascal’s identity
+d
 d+1
 d+1
 d
-
-N +d+1 N +1
+N +d+1 N +1
 (1 − q)Sd+1 (N ) = Sd (N ) − d+1 q
 ≤ Sd (N ). Iterating four times from (1 − q)S0 (N ) =
 
@@ -1819,10 +1921,13 @@ k
 1−q N +1 ≤ 1 gives (1−q)4 S3 (N ) ≤ 1. For (ii), 2k0 +j+1 = 2·2k0 +j gives ratio Aq 2 0 ≤ Aq 2 0 ≤ 1/2,
 k
 so each term is bounded by (Ak0 q 2 0 )2−j ; summing the geometric series proves (ii).
-Theorem 6.2 (Adjudication of Version 1 Structural Lemmas; Lean 5.4–5.9).
-(i) (v1_ window_ exhaustion_ obstruction ) For every finite window L∗ ∈ N, L = L∗ + 1 > L∗
-escapes the window, certifying why (H-CA)win cannot entail a thermodynamic limit.
-(ii) (v1_ law_ of_ total_ variance_ exact ) For any self-adjoint idempotent conditional expectation
+Proposition 6.2 (Adjudication of Version 1 Structural Lemmas; Lean 5.4–5.10).
+(i) (v1_ window_ exhaustion_ obstruction ) As a formal trust-boundary check, for every finite
+window threshold L∗ ∈ N, L = L∗ + 1 > L∗ escapes the window, recording why a finite-window
+hypothesis (H-CA)win cannot entail a thermodynamic limit.
+17
+
+(ii) (v1_ law_ of_ total_ variance_ exact ) For any self-adjoint idempotent conditional expectation
 PY fixing constants and preserving differences, Varµ (f ) = ∥f − PY f ∥2µ + ∥PY f − Eµ [f ]∥2µ .
 (iii) (v1_ pointwise_ variance_ inheritance_ failure ) On {0, 1}2 with joint distribution p(0, 0) =
 1/8, p(1, 0) = 1/8, p(0, 1) = 3/4, p(1, 1) = 0 and f (x, y) = x, we have E[f ] = 1/8,
@@ -1838,21 +1943,40 @@ variance v, the time-average FNt = N1t N
 t=0 ft has Var(FNt ) = v/Nt for uncorrelated slices
 (matching a uniform Euclidean gap), whereas a temporal zero-mode (Cov(fs , ft ) = v) keeps
 Var(FNt ) = v, reproducing the 1/Nt obstruction of Version 1 Remark 6.3.
-(v) (transfer_ operator_ clustering_ implies_ gap ) Over any ordered field R, if 0 < q < λ and
-k ∈ N obeys C < 1 + k(λ/q − 1), then Cq k < λk (via Bernoulli’s inequality (λ/q)k ≥
-1 + k(λ/q − 1)). Thus any non-vacuum eigenvalue λ ≥ 0 of a positive operator T = B ∗ B
-obeying ⟨v, T k v⟩ ≤ Cq k ∥v∥2 for all k must satisfy λ ≤ q.
-(vi) (suN_ ricci_ normalization_ audit ) The Lie-algebra Ricci normalization ratio N/4 evaluates
-to 1/2 (N = 2), 3/4 (N = 3), and is strictly positive for all N ≥ 1.
-Theorem 6.3 (Master Pipeline and Obstruction Trichotomy; Lean 5.10–5.11).
-(i) (dobrushin_ ssm_ block_ pipeline_ master ) Suppose C obeys finite-range Dobrushin contraction (rowSum(C) ≤ α, range Rrange , αr := αrRrange < 1, r ≥ 1) and block-mixing errors
-satisfy εk ≤ ε0 q k with 2ε0 /(1 − q) < 1. Then all four conclusions hold simultaneously:
-uniform sub-volume SSM across every pinned V ⊆ Λ, exponential region-boundary decay
-(3), Cauchy thermodynamic-limit convergence at rate M/((1 − αr )rRn ), and volume-uniform
-spectral-gap/LSI lower bound ρm ≥ (1 − 2ε0 /(1 − q))ρ0 > 0 for every scale m ∈ N.
-16
+(v) (transfer_ operator_ clustering_ implies_ gap ,
+transfer_ operator_ clustering_ gap_ rat ) Over any linearly ordered field R, if 0 < q < λ
+and k ∈ N obeys C < 1 + k(λ/q − 1), then Cq k < λk (via Bernoulli’s inequality (λ/q)k ≥
+1 + k(λ/q − 1)). Over an Archimedean ordered field (mechanized unconditionally over Q in
+transfer_ operator_ clustering_ gap_ rat ), any λ obeying λk ≤ Cq k for all k ∈ N (q > 0)
+must satisfy λ ≤ q.
+(vi) (suN_ ricci_ normalization_ audit ) Verification remark: the Lie-algebra Ricci normalization
+ratio N/4 evaluates to 1/2 (N = 2), 3/4 (N = 3), and is strictly positive for all N ≥ 1.
+Theorem 6.3 (Chained Master Pipeline and Obstruction Trichotomy; Lean 5.11–5.12).
+n×n
+(i) (dobrushin_ ssm_ block_ pipeline_ master ) Suppose C ∈ R≥0
+obeys finite-range Dobrushin
+n×n
+contraction (rowSum(C) ≤ α, range Rrange , r > 1, αr := αrRrange < 1), D ∈ R≥0
+satisfies
+k
+the resolvent equation D = I + CD, and along doubling scales Lk = 2 the two-block overlap
+kernels Kk obey the Pillar-1 SSM density ratio-mixing bound |Kk (x, y) − µk (y)| ≤ εk µk (y)
+κ
+with derived rate εk :=
+(κ ≥ 0) satisfying the joint threshold (1−αr2κ)(r−1) < 1. Then
+2k
+(1−αr )r
 
-(ii) (complete_ analyticity_ obstruction_ trichotomy ) Conversely, for every k ∈ N and M ≥ 1,
+all five conclusions hold simultaneously (deriving the L20 block contraction directly from SSM
+without independent εk assumptions): (1) uniform sub-volume SSM across every pinned V ⊆ Λ
+with constant αr ; (2) exponential region-boundary decay (3); (3) Cauchy thermodynamic-limit
+convergence at rate M/((1 − αr )rRn ); (4) at scale k0 , the derived two-block spectral-gap
+bound (1 − εk0 )λmin ∥f ∥2µk ≤ EA + EB for every f ∈ L20 (µk0 ) via Theorem 4.2; and (5) the
+0
+
+volume-uniform multi-scale spectral-gap/LSI lower bound ρm ≥ 1 − (1−αr2κ)(r−1) ρ0 > 0 for
+every scale m ∈ N.
+(ii) (complete_ analyticity_ obstruction_ trichotomy ) Conversely, for every k ∈ N and M ≥ 1,
 our explicit rational witnesses simultaneously certify: (A) supercritical Bethe-tree phase
 −
 −k coexisting
@@ -1860,21 +1984,23 @@ coexistence TVk+1 ≥ 4/5 at t = 5/8; (B) unpinned WSM |m+
 k+1 − mk+1 | ≤ 4
 ext
 with pinned SSM failure TVpin
-k+1 ≥ 4/5 on Tk+1 ; and (C) weak-coupling O(1) gauge-holonomy
-midpoint jump ≥ 4/5 at tM = 1 − 1/(2M ) together with the non-compact harmonic midpoint
-plateau 1/2.
+k+1 ≥ 4/5 on Tk+1 ; and (C) weak-coupling scaling-window O(1)
+gauge-holonomy midpoint jump ≥ 4/5 at tM = 1 − 1/(2M ) together with the non-compact
+harmonic midpoint plateau 1/2.
 
 7
 
 Machine Verification Architecture and Reproducibility
 
-All 66 headline theorems in Sections 2–6 are mechanized in standalone zero-Mathlib Lean 4.36.0
+All 71 headline theorems in Sections 2–6 are mechanized in standalone zero-Mathlib Lean 4.36.0
 (leanprover/lean4:v4.36.0) compiled with -DwarningAsError=true across five modular libraries
 plus lean/AuditAxioms.lean. Every theorem is independently audited via #print axioms: zero
 sorry, zero admit, zero native_decide, zero warnings, and zero forbidden axioms (sorryAx,
 ofReduceBool, trustCompiler); all dependencies lie strictly within [propext, Classical.choice,
 Quot.sound]. Every exact rational witness, matrix identity, symbolic spectrum, and bruteforce ladder enumeration is mirrored one-to-one by an AST-audited zero-float Python/SymPy
-suite (src/verify_zero_float.py, tests/test_dobrushin_ssm.py, 5/5 exact suites, 7/7 pytest -W
+18
+
+suite (src/verify_zero_float.py, tests/test_dobrushin_ssm.py, 5/5 exact suites, 7/7 pytest -W
 error, zero float literals or casts), exporting exact rational certificates to data/verification_
 summary.json. Table 3 summarizes the complete verification ledger.
 Table 3: Complete module-by-module formal verification ledger for ARR-2026-7APPCT8GM198ERNP
@@ -1885,17 +2011,17 @@ Thms
 
 DobrushinCore.lean
 
-14
+15
 
 SpatialMixingThermodyna
 micLimit.lean
 
-13
+14
 
 BlockDynamicsSpectralGa
 p.lean
 
-14
+16
 
 CompleteAnalyticityObst
 ructions.lean
@@ -1905,20 +2031,19 @@ ructions.lean
 V1AdjudicationAndSynthe
 sis.lean
 
-11
+12
 
 Headline Theorems Verified
 
 matPow_nonneg through
-coupling_expectation_
-oscillation_bound
+dobrushin_gibbs_fixed_
+point_comparison
 weighted_matrix_nonneg
-through
-
-chain4_exact_green_matrix
+through thermodynamic_limit_
+boundary_uniqueness_rat
 projection_pythagoras through
-block_overlap_spectral_gap_
-2site_exact
+ssm_kernel_two_block_
+spectral_gap
 ising_odd_degree_dobrushin_
 threshold through
 noncompact_harmonic_
@@ -1938,7 +2063,7 @@ Cauchy)
 
 suite_3_block_dynamics_
 spectral_gap (2-site Ising,
-12-scale Cesi)
+SSM bridge, Cesi)
 
 suite_4_complete_
 analyticity_
@@ -1952,23 +2077,21 @@ Rmk 5.2/6.3)
 
 Total / Audit
 
-66
+71
 
-AuditAxioms.lean: 66/66 clean, 0
+AuditAxioms.lean: 71/71 clean, 0
 forbidden axioms
 
 AST audit: 0 floats, 7/7
 pytest
 
 Independent Reproduction. From the public MIT companion repository lluiseriksson/
-dobrushin-ssm-block-mixing-v2 (tag v1.0.0), full verification reproduces deterministically via:
+dobrushin-ssm-block-mixing-v2 (tag v1.0.1), full verification reproduces deterministically via:
 lake build && lake env lean lean/AuditAxioms.lean
 python3 src/verify_zero_float.py && pytest -v -W error tests/
 python3 scripts/generate_figures.py
 
-17
-
-8
+8
 
 Concluding Remarks and Open Problems
 
@@ -1985,8 +2108,9 @@ observables) for four-dimensional SU (N ) lattice Yang–Mills theory at weak co
 0, and bridging Euclidean Glauber log-Sobolev constants directly to Osterwalder–Seiler
 Hamiltonian mass gaps without losing a 1/Nt factor (Remark 6.3), remain genuinely open
 mathematical physics problems.
+19
 
-References
+References
 [1] T. Balaban. Large field renormalization II. Localization, exponentiation, and bounds for the
 R operation. Communications in Mathematical Physics, 122:355–392, 1989.
 [2] F. Cesi. Quasi-factorization of the entropy and logarithmic Sobolev inequalities for Gibbs
@@ -2010,9 +2134,7 @@ of O(4)-breaking operators. AIRR.SCIENCE Record ARR-2026-2BNVY391BQ9A5VM6,
 2026.
 [10] Lluis Eriksson. Kotecký–Preiss terminal polymer convergence and weighted lattice animals.
 AIRR.SCIENCE Record ARR-2026-11MS45KY8Q8YTSN6, 2026.
-18
-
-[11] Lluis Eriksson. Polchinski Bakry–Émery cross-scale derivative bounds. AIRR.SCIENCE
+[11] Lluis Eriksson. Polchinski Bakry–Émery cross-scale derivative bounds. AIRR.SCIENCE
 Record ARR-2026-62METTRRHF9Q081B, 2026.
 [12] S. Friedli and Y. Velenik. Statistical Mechanics of Lattice Systems: A Concrete Mathematical
 Introduction. Cambridge University Press, 2017.
@@ -2026,6 +2148,6 @@ region. II. The general case. Communications in Mathematical Physics, 161:487–
 [17] D. Weitz. Combinatorial criteria for uniqueness of Gibbs measures. Random Structures &
 Algorithms, 27(4):445–475, 2005.
 
-19
+20
 
 

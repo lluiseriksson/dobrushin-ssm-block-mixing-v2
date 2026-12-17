@@ -7,14 +7,14 @@ import V1AdjudicationAndSynthesis
 /-!
 # AuditAxioms
 
-Machine-checked axiom audit of all 66 headline theorems across the five
+Machine-checked axiom audit of all 71 headline theorems across the five
 standalone zero-Mathlib Lean 4.36.0 modules of `ARR-2026-7APPCT8GM198ERNP` v2.
 Every theorem must depend strictly on axioms within
 `[propext, Classical.choice, Quot.sound]` (zero `sorryAx`, zero `ofReduceBool`,
 zero `trustCompiler`, zero `native_decide`).
 -/
 
--- Module 1: DobrushinCore (14 headline theorems)
+-- Module 1: DobrushinCore (15 headline theorems)
 #print axioms DobrushinSSMV2.matPow_nonneg
 #print axioms DobrushinSSMV2.rowSum_matMul_le
 #print axioms DobrushinSSMV2.rowSum_matPow_le
@@ -29,8 +29,9 @@ zero `trustCompiler`, zero `native_decide`).
 #print axioms DobrushinSSMV2.tv_oscillation_expectation_bound
 #print axioms DobrushinSSMV2.telescoping_path_oscillation_bound
 #print axioms DobrushinSSMV2.coupling_expectation_oscillation_bound
+#print axioms DobrushinSSMV2.dobrushin_gibbs_fixed_point_comparison
 
--- Module 2: SpatialMixingThermodynamicLimit (13 headline theorems)
+-- Module 2: SpatialMixingThermodynamicLimit (14 headline theorems)
 #print axioms DobrushinSSMV2.weighted_matrix_nonneg
 #print axioms DobrushinSSMV2.weighted_pow_entry_le
 #print axioms DobrushinSSMV2.weighted_dobrushin_resolvent_rowsum
@@ -41,11 +42,12 @@ zero `trustCompiler`, zero `native_decide`).
 #print axioms DobrushinSSMV2.ssm_subvolume_pinning_stability
 #print axioms DobrushinSSMV2.thermodynamic_limit_cauchy_rate
 #print axioms DobrushinSSMV2.thermodynamic_limit_boundary_uniqueness
+#print axioms DobrushinSSMV2.thermodynamic_limit_boundary_uniqueness_rat
 #print axioms DobrushinSSMV2.ssm_connected_covariance_decay
 #print axioms DobrushinSSMV2.dobrushin_window_degradation_bound
 #print axioms DobrushinSSMV2.chain4_exact_green_matrix
 
--- Module 3: BlockDynamicsSpectralGap (14 headline theorems)
+-- Module 3: BlockDynamicsSpectralGap (16 headline theorems)
 #print axioms DobrushinSSMV2.projection_pythagoras
 #print axioms DobrushinSSMV2.projection_cross_bound
 #print axioms DobrushinSSMV2.two_block_projection_sum_bound
@@ -60,6 +62,8 @@ zero `trustCompiler`, zero `native_decide`).
 #print axioms DobrushinSSMV2.doubling_scale_superexponential_dominance
 #print axioms DobrushinSSMV2.ratio_mixing_spectral_gap_comparison
 #print axioms DobrushinSSMV2.block_overlap_spectral_gap_2site_exact
+#print axioms DobrushinSSMV2.ssm_density_mixing_implies_block_contraction
+#print axioms DobrushinSSMV2.ssm_kernel_two_block_spectral_gap
 
 -- Module 4: CompleteAnalyticityObstructions (14 headline theorems)
 #print axioms DobrushinSSMV2.ising_odd_degree_dobrushin_threshold
@@ -77,7 +81,7 @@ zero `trustCompiler`, zero `native_decide`).
 #print axioms DobrushinSSMV2.weak_coupling_o1_holonomy_obstruction
 #print axioms DobrushinSSMV2.noncompact_harmonic_interface_obstruction
 
--- Module 5: V1AdjudicationAndSynthesis (11 headline theorems)
+-- Module 5: V1AdjudicationAndSynthesis (12 headline theorems)
 #print axioms DobrushinSSMV2.binomial_4d_shell_sum_bound
 #print axioms DobrushinSSMV2.dobrushin_4d_exponential_threshold
 #print axioms DobrushinSSMV2.cesi_geometric_factor_tail_convergence
@@ -86,6 +90,7 @@ zero `trustCompiler`, zero `native_decide`).
 #print axioms DobrushinSSMV2.v1_pointwise_variance_inheritance_failure
 #print axioms DobrushinSSMV2.v1_remark63_time_average_variance_obstruction
 #print axioms DobrushinSSMV2.transfer_operator_clustering_implies_gap
+#print axioms DobrushinSSMV2.transfer_operator_clustering_gap_rat
 #print axioms DobrushinSSMV2.suN_ricci_normalization_audit
 #print axioms DobrushinSSMV2.dobrushin_ssm_block_pipeline_master
 #print axioms DobrushinSSMV2.complete_analyticity_obstruction_trichotomy

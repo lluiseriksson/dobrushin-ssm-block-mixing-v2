@@ -197,14 +197,32 @@ def suite_3_block_dynamics_spectral_gap() -> dict[str, Any]:
     assert sp.simplify(Dmu * Pi1 - (Dmu * Pi1).T) == sp.zeros(4, 4)
     assert sp.simplify(Dmu * Pi2 - (Dmu * Pi2).T) == sp.zeros(4, 4)
 
+    # Constant-fixing (P_1 1 = 1, P_2 1 = 1) and exact eigenvector P_1 P_2 sigma_2 = eps^2 sigma_2
+    ones = sp.Matrix([1, 1, 1, 1])
+    assert sp.simplify(Pi1 * ones - ones) == sp.zeros(4, 1)
+    assert sp.simplify(Pi2 * ones - ones) == sp.zeros(4, 1)
+    sigma2 = sp.Matrix([1, -1, 1, -1])
+    assert sp.simplify(Pi1 * Pi2 * sigma2 - (eps ** 2) * sigma2) == sp.zeros(4, 1)
+
+    # Exact SSM density ratio-mixing identity for K = Pi1 * Pi2:
+    # (K[x,y] - mu[y]) / mu[y] in {+eps, -eps} for ALL x, y -> |K(x,y) - mu(y)| = eps * mu(y)
+    K_alt = sp.simplify(Pi1 * Pi2)
+    ratios = {
+        sp.simplify((K_alt[x, y] - mu[y]) / mu[y])
+        for x in range(4)
+        for y in range(4)
+    }
+    assert ratios == {eps, -eps}
+
     # Alternating operator Pi1 * Pi2 eigenvalues: {1, eps^2, 0, 0}
-    eigs_alt = (Pi1 * Pi2).eigenvals()
+    eigs_alt = K_alt.eigenvals()
     assert sp.simplify(eigs_alt[sp.Integer(1)]) == 1
     assert sp.simplify(eigs_alt[eps ** 2]) == 1
     assert sp.simplify(eigs_alt[sp.Integer(0)]) == 2
 
     # Sharpness witness f = sigma_1 + sigma_2 = (2, 0, 0, -2)
     f = sp.Matrix([2, 0, 0, -2])
+    assert sp.simplify(Pi1 * Pi2 * f - eps * (1 + eps) * sigma2) == sp.zeros(4, 1)
     var_f = sp.simplify((f.T * Dmu * f)[0, 0])
     v1 = sp.simplify(((f - Pi1 * f).T * Dmu * (f - Pi1 * f))[0, 0])
     v2 = sp.simplify(((f - Pi2 * f).T * Dmu * (f - Pi2 * f))[0, 0])
@@ -243,6 +261,8 @@ def suite_3_block_dynamics_spectral_gap() -> dict[str, Any]:
         "var_f": str(var_f),
         "cond_var_each": str(v1),
         "alt_eigenvalues": ["1", "eps^2", "0", "0"],
+        "alt_eps2_eigenvector": "sigma_2 = (1, -1, 1, -1)",
+        "ssm_kernel_ratio_exact": "eps",
         "sym_spectral_gap": "(1 - eps)/2",
         "S_limit_example": str(S_limit),
         "uniform_cmix_upper_bound": str(uniform_upper),

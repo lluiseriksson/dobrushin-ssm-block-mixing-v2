@@ -38,6 +38,7 @@ def test_suite_2_spatial_mixing_thermo() -> None:
 def test_suite_3_block_dynamics_spectral_gap() -> None:
     res = vzf.suite_3_block_dynamics_spectral_gap()
     assert res["status"] == "PASS"
+    assert res["ssm_kernel_ratio_exact"] == "eps"
     assert res["uniform_cmix_upper_bound"] == "5/3"
     assert res["prod_12_scales_le_bound"] is True
 

@@ -59,7 +59,7 @@ def cesiTailSum {R : Type} [Lean.Grind.Field R] (A q : R) (k0 : Nat) : Nat → R
   | m + 1 => cesiTailSum A q k0 m + powR A (k0 + m) * powR q (2 ^ (k0 + m))
 
 -- =========================================================================
--- HEADLINE THEOREMS (11 in V1AdjudicationAndSynthesis)
+-- HEADLINE THEOREMS (12 in V1AdjudicationAndSynthesis)
 -- =========================================================================
 
 /-- **Theorem 5.1 (`binomial_4d_shell_sum_bound`).**
@@ -295,7 +295,39 @@ theorem transfer_operator_clustering_implies_gap {R : Type} [Lean.Grind.Field R]
     rw [heq]
   grind
 
-/-- **Theorem 5.9 (`suN_ricci_normalization_audit`).**
+/-- **Theorem 5.9 (`transfer_operator_clustering_gap_rat`).**
+Unconditional Archimedean clustering-to-spectral-gap theorem over `Rat`:
+if `0 < q` and `lam^k <= C * q^k` for all `k : Nat`, then `lam <= q`. -/
+theorem transfer_operator_clustering_gap_rat
+    {lam q C : Rat} (hq : 0 < q)
+    (hbound : ∀ k : Nat, powR lam k ≤ C * powR q k) :
+    lam ≤ q := by
+  rcases Std.IsLinearOrder.le_total lam q with hle | hgt
+  · exact hle
+  · by_cases heq : lam = q
+    · grind
+    · have hlt : q < lam := by grind
+      have hqne : q ≠ 0 := by grind
+      have hratio : (0 : Rat) < lam / q - 1 := by
+        have hinv := inv_pos_of_pos hq
+        have hm := Lean.Grind.OrderedRing.mul_pos (show (0 : Rat) < lam - q by grind) hinv
+        grind
+      let k : Nat := (C / (lam / q - 1)).num.toNat + 1
+      have hk_lt : C / (lam / q - 1) < natR k := rat_lt_natR_succ (C / (lam / q - 1))
+      have hne_r : lam / q - 1 ≠ 0 := by grind
+      have hmul : C < natR k * (lam / q - 1) := by
+        have hm := Lean.Grind.OrderedRing.mul_pos
+          (show (0 : Rat) < natR k - C / (lam / q - 1) by grind) hratio
+        have hs : (natR k - C / (lam / q - 1)) * (lam / q - 1) = natR k * (lam / q - 1) - C := by grind
+        rw [hs] at hm
+        grind
+      have hk : C < 1 + natR k * (lam / q - 1) := by grind
+      have hcontra := transfer_operator_clustering_implies_gap hq hlt k hk
+      have hle_k := hbound k
+      clear hbound
+      grind
+
+/-- **Theorem 5.10 (`suN_ricci_normalization_audit`).**
 Exact algebraic check of Version 1 Proposition 3.1's `SU(N)` Ricci curvature
 ratio `Ric(N) = N / 4` (retained strictly as an algebraic Lie-group seed ratio,
 distinct from unproved 4D continuum Yang–Mills claims):
@@ -317,24 +349,33 @@ theorem suN_ricci_normalization_audit {R : Type} [Lean.Grind.Field R] [LE R] [LT
     have hm := Lean.Grind.OrderedRing.mul_pos hNpos hinv
     grind
 
-/-- **Theorem 5.10 (`dobrushin_ssm_block_pipeline_master`).**
-Master End-to-End Composition Theorem unifying Pillars 1 and 2:
-Finite-range Dobrushin contraction (`rowSum C <= α`, range `R_range`,
-`α_r = α * r^{R_range} < 1`) implies simultaneously:
+/-- **Theorem 5.11 (`dobrushin_ssm_block_pipeline_master`).**
+Master End-to-End Composition Theorem genuinely chaining Pillar 1 (Dobrushin +
+weighted SSM) directly into Pillar 2 (two-block spectral gap + volume-uniform
+doubling-scale Cesi induction):
+Given finite-range Dobrushin contraction (`rowSum C <= α`, range `R_range`,
+`r > 1`, `α_r = α * r^{R_range} < 1`), resolvent `D = I + C D`, and a
+doubling-scale (`L_k = 2^k`) two-block overlap kernel family `K` obeying the
+Pillar-1 SSM ratio-mixing bound `|K(x, y) - μ(y)| <= (κ / ((1 - α_r) r^{2^k})) μ(y)`
+with `2 κ / ((1 - α_r)(r - 1)) < 1`, we DERIVE simultaneously (without
+assuming `hcontr` or an independent `ε_k` schedule):
 (1) Uniform sub-volume SSM across all pinned subsets `V` (`rowSum C_r|_V <= α_r`);
 (2) Exponential region-boundary decay `∑_{i ∈ A, j ∈ B} D_{ij} <= |A| / ((1 - α_r) r^L)`;
 (3) Explicit Cauchy thermodynamic-limit rate `<= M / ((1 - α_r) r^{R_n})`;
-(4) Volume-uniform Cesi/Martinelli–Olivieri LSI / spectral-gap lower bound
-    `ρ_m >= (1 - 2 ε_0 / (1 - q)) ρ_0 > 0` for all volumes `m : Nat`. -/
+(4) Derived single-scale two-block spectral-gap lower bound
+    `((1 - ε_k) * λ_min) * ‖f‖_μ^2 <= E_A + E_B` at scale `k0` with
+    `ε_k := κ / ((1 - α_r) * r^{2^k})`;
+(5) Volume-uniform multi-scale lower bound
+    `ρ_m >= (1 - 2 κ / ((1 - α_r) (r - 1))) * ρ_0 > 0` for all scales `m : Nat`. -/
 theorem dobrushin_ssm_block_pipeline_master {R : Type} [Lean.Grind.Field R] [LE R] [LT R]
     [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
     [DecidableRel (LE.le (α := R))]
-    {n mMix : Nat} {C D : Fin n → Fin n → R} {α r : R}
-    (dist : Fin n → Fin n → Nat) (R_range L R_n : Nat)
+    {n mMix mBlk : Nat} {C D : Fin n → Fin n → R} {α r κ : R}
+    (dist : Fin n → Fin n → Nat) (R_range L R_n k0 : Nat)
     (hzero : ∀ i, dist i i = 0)
     (htri : ∀ i j k, dist i k ≤ dist i j + dist j k)
     (hC : ∀ i j, 0 ≤ C i j) (hD : ∀ i j, 0 ≤ D i j)
-    (hr : 1 ≤ r)
+    (hr : 1 < r) (hκ : 0 ≤ κ)
     (hrowC : ∀ i, rowSum C i ≤ α)
     (hrange : ∀ i j, R_range < dist i j → C i j = 0)
     (hαr1 : α * powR r R_range < 1)
@@ -344,27 +385,111 @@ theorem dobrushin_ssm_block_pipeline_master {R : Type} [Lean.Grind.Field R] [LE 
     {w vals : Fin mMix → R} {val_tau M : R}
     (hw0 : ∀ s, 0 ≤ w s) (hw1 : sumFin mMix w = 1)
     (hcauchy : ∀ s, absR (val_tau - vals s) ≤ (M / (1 - α * powR r R_range)) / powR r R_n)
-    (ρ ε : Nat → R) {ε0 q : R}
-    (hρ0 : 0 < ρ 0) (hρpos : ∀ k, 0 < ρ k)
-    (hε0_nn : 0 ≤ ε0) (hq0 : 0 ≤ q) (hq1 : q < 1)
-    (hS : ((1 + 1) * ε0) / (1 - q) < 1)
-    (hε_nn : ∀ k, 0 ≤ ε k) (hε_le : ∀ k, ε k ≤ ε0 * powR q k)
-    (hstep : ∀ k, ρ k ≤ cMix (ε k) * ρ (k + 1)) (mVol : Nat) :
-    (∀ i, rowSum (weightedMat (subMat C inV) dist r) i ≤ α * powR r R_range) ∧
+    -- Pillar 1 -> Pillar 2 bridge threshold tying κ, α_r, and r directly:
+    (hbridge : ((1 + 1) * κ) / ((1 - α * powR r R_range) * (r - 1)) < 1)
+    -- Single-scale two-block overlap data at scale k0:
+    {μBlk : Fin mBlk → R} (hμ0 : ∀ x, 0 ≤ μBlk x) (hμ1 : sumFin mBlk μBlk = 1)
+    (PA PB : (Fin mBlk → R) → (Fin mBlk → R)) (K : Fin mBlk → Fin mBlk → R)
+    {lamA lamB lamMin E_A E_B : R}
+    (hlamMin : 0 < lamMin) (hA_ge : lamMin ≤ lamA) (hB_ge : lamMin ≤ lamB)
+    (hsymA : ∀ u v, innerP μBlk (PA u) v = innerP μBlk u (PA v))
+    (hsymB : ∀ u v, innerP μBlk (PB u) v = innerP μBlk u (PB v))
+    (hidemA : ∀ u, PA (PA u) = PA u) (hidemB : ∀ u, PB (PB u) = PB u)
+    (hfixB : PB (fun _ => 1) = fun _ => 1)
+    (hKrep : ∀ v, PA (PB v) = matVec K v)
+    (hKssm : ∀ x y, absR (K x y - μBlk y) ≤
+      (κ / ((1 - α * powR r R_range) * powR r (2 ^ k0))) * μBlk y)
+    (f : Fin mBlk → R) (hf0 : expectP μBlk f = 0)
+    (hpoincA : lamA * normSq μBlk (fun x => f x - PA f x) ≤ E_A)
+    (hpoincB : lamB * normSq μBlk (fun x => f x - PB f x) ≤ E_B)
+    -- Multi-scale recursion driven by the DERIVED SSM schedule ε_k = κ / ((1 - α_r) r^{2^k}):
+    (ρ : Nat → R) (hρ0 : 0 < ρ 0) (hρpos : ∀ k, 0 < ρ k)
+    (hstep : ∀ k, ρ k ≤ cMix (κ / ((1 - α * powR r R_range) * powR r (2 ^ k))) * ρ (k + 1))
+    (mVol : Nat) :
+    let αr := α * powR r R_range
+    let ε : Nat → R := fun k => κ / ((1 - αr) * powR r (2 ^ k))
+    (∀ i, rowSum (weightedMat (subMat C inV) dist r) i ≤ αr) ∧
     (sumFin n (fun i => if inA i then sumFin n (fun j => if inB j then D i j else 0) else 0) ≤
-      cardBool inA * ((1 / (1 - α * powR r R_range)) / powR r L)) ∧
+      cardBool inA * ((1 / (1 - αr)) / powR r L)) ∧
     (absR (val_tau - sumFin mMix (fun s => w s * vals s)) ≤
-      (M / (1 - α * powR r R_range)) / powR r R_n) ∧
-    ((1 - ((1 + 1) * ε0) / (1 - q)) * ρ 0 ≤ ρ mVol) := by
-  have hrowW : ∀ i, rowSum (weightedMat C dist r) i ≤ α * powR r R_range :=
-    finite_range_dobrushin_to_ssm dist R_range hC hr hrowC hrange
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · exact (ssm_subvolume_pinning_stability dist hC hr hrowW inV).2
-  · exact ssm_tv_region_boundary_decay dist hzero htri hC hD hr hαr1 hrowW hres inA inB L hdist
+      (M / (1 - αr)) / powR r R_n) ∧
+    (((1 - ε k0) * lamMin) * normSq μBlk f ≤ E_A + E_B) ∧
+    ((1 - ((1 + 1) * κ) / ((1 - αr) * (r - 1))) * ρ 0 ≤ ρ mVol) := by
+  intro αr ε
+  have hr1 : (1 : R) ≤ r := by grind
+  have hr0 : (0 : R) < r := by grind
+  have h1αr : (0 : R) < 1 - αr := by unfold αr; grind
+  have hrowW : ∀ i, rowSum (weightedMat C dist r) i ≤ αr :=
+    finite_range_dobrushin_to_ssm dist R_range hC hr1 hrowC hrange
+  let ε0 : R := (κ / (1 - αr)) * (1 / r)
+  let q : R := 1 / r
+  have hε0_nn : 0 ≤ ε0 := by
+    unfold ε0
+    have h1 := div_le_div_of_pos hκ h1αr
+    have h2 := inv_pos_of_pos hr0
+    exact Lean.Grind.OrderedRing.mul_nonneg (by grind) (by grind)
+  have hq0 : 0 ≤ q := by unfold q; have := inv_pos_of_pos hr0; grind
+  have hq1 : q < 1 := by
+    unfold q
+    have hinv := inv_pos_of_pos hr0
+    have hm := Lean.Grind.OrderedRing.mul_pos (show (0 : R) < r - 1 by grind) hinv
+    have hne : r ≠ 0 := by grind
+    grind
+  have hS_eq : ((1 + 1) * ε0) / (1 - q) = ((1 + 1) * κ) / ((1 - αr) * (r - 1)) := by
+    unfold ε0 q
+    have hne_r : r ≠ 0 := by grind
+    have hne_r1 : r - 1 ≠ 0 := by grind
+    have hne_α : 1 - αr ≠ 0 := by grind
+    have hne_q : 1 - 1 / r ≠ 0 := by grind
+    grind
+  have hS : ((1 + 1) * ε0) / (1 - q) < 1 := by rw [hS_eq]; exact hbridge
+  have hε_nn : ∀ k, 0 ≤ ε k := by
+    intro k; unfold ε
+    have hden : 0 < (1 - αr) * powR r (2 ^ k) :=
+      Lean.Grind.OrderedRing.mul_pos h1αr (powR_pos hr0 (2 ^ k))
+    have hd := div_le_div_of_pos hκ hden
+    grind
+  have hε_le : ∀ k, ε k ≤ ε0 * powR q k := by
+    intro k
+    have hdom := doubling_scale_superexponential_dominance hr k
+    have hκ_div : 0 ≤ κ / (1 - αr) := by
+      have hd := div_le_div_of_pos hκ h1αr; grind
+    have hm := mul_le_mul_left_nonneg hκ_div hdom
+    have hrew : ε k = (κ / (1 - αr)) * (1 / powR r (2 ^ k)) := by
+      unfold ε
+      have hne_α : 1 - αr ≠ 0 := by grind
+      have hne_p : powR r (2 ^ k) ≠ 0 := by have := powR_pos hr0 (2 ^ k); grind
+      grind
+    rw [hrew]
+    unfold ε0 q
+    grind
+  have hεk0_lt1 : ε k0 < 1 := by
+    have h1 := hε_le k0
+    have hqk : powR q k0 ≤ 1 := by
+      have h := powR_le_one_antitone hq0 (by grind) (Nat.zero_le k0)
+      simp only [powR] at h; exact h
+    have h2 : ε0 * powR q k0 ≤ ε0 := by
+      have hm := mul_le_mul_left_nonneg hε0_nn hqk; grind
+    have h3 : (1 + 1) * ε0 < 1 - q := by
+      have hden : (0 : R) < 1 - q := by grind
+      have hpos_diff : (0 : R) < 1 - ((1 + 1) * ε0) / (1 - q) := by grind
+      have hm := Lean.Grind.OrderedRing.mul_pos hpos_diff hden
+      have hne : (1 : R) - q ≠ 0 := by grind
+      have hrew : (1 - ((1 + 1) * ε0) / (1 - q)) * (1 - q) = (1 - q) - (1 + 1) * ε0 := by grind
+      rw [hrew] at hm
+      grind
+    grind
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · exact (ssm_subvolume_pinning_stability dist hC hr1 hrowW inV).2
+  · exact ssm_tv_region_boundary_decay dist hzero htri hC hD hr1 hαr1 hrowW hres inA inB L hdist
   · exact thermodynamic_limit_cauchy_rate hw0 hw1 hcauchy
-  · exact geometric_ssm_uniform_lsi_induction ρ ε hρ0 hρpos hε0_nn hq0 hq1 hS hε_nn hε_le hstep mVol
+  · exact ssm_kernel_two_block_spectral_gap hμ0 hμ1 PA PB K (hε_nn k0) hεk0_lt1
+      hlamMin hA_ge hB_ge hsymA hsymB hidemA hidemB hfixB hKrep hKssm f hf0 hpoincA hpoincB
+  · have hind := geometric_ssm_uniform_lsi_induction ρ ε hρ0 hρpos hε0_nn hq0 hq1 hS hε_nn hε_le hstep mVol
+    rw [hS_eq] at hind
+    exact hind
 
-/-- **Theorem 5.11 (`complete_analyticity_obstruction_trichotomy`).**
+/-- **Theorem 5.12 (`complete_analyticity_obstruction_trichotomy`).**
 Master Complete Analyticity Obstruction Trichotomy unifying Obstructions A, B, C:
 (A) Supercritical Bethe-tree phase coexistence at `t = 5/8` (`TV_L >= 4/5` for all `L`);
 (B) Exact WSM (`<= 4^{-(L-1)}`) vs. pinned SSM failure (`>= 4/5`) separation on `T_L^{ext}`;

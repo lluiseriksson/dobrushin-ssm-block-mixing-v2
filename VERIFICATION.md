@@ -4,13 +4,13 @@
 
 - **Toolchain:** `leanprover/lean4:v4.36.0` (`lean-toolchain`, standalone zero-Mathlib)
 - **Compiler flags:** `-DwarningAsError=true` on all 6 libraries (`lakefile.toml`)
-- **Modules & Audited Headline Theorem Count (66 total):**
-  1. `lean/DobrushinCore.lean` — 14 headline theorems
-  2. `lean/SpatialMixingThermodynamicLimit.lean` — 13 headline theorems
-  3. `lean/BlockDynamicsSpectralGap.lean` — 14 headline theorems
+- **Modules & Audited Headline Theorem Count (71 total):**
+  1. `lean/DobrushinCore.lean` — 15 headline theorems
+  2. `lean/SpatialMixingThermodynamicLimit.lean` — 14 headline theorems
+  3. `lean/BlockDynamicsSpectralGap.lean` — 16 headline theorems
   4. `lean/CompleteAnalyticityObstructions.lean` — 14 headline theorems
-  5. `lean/V1AdjudicationAndSynthesis.lean` — 11 headline theorems
-  6. `lean/AuditAxioms.lean` — `#print axioms` audit over all 66 headline theorems
+  5. `lean/V1AdjudicationAndSynthesis.lean` — 12 headline theorems
+  6. `lean/AuditAxioms.lean` — `#print axioms` audit over all 71 headline theorems
 - **Trust Boundary:** `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`, zero forbidden axioms (`sorryAx`, `ofReduceBool`, `trustCompiler`); all theorem axioms lie strictly within `[propext, Classical.choice, Quot.sound]`.
 
 ## 2. AST-Audited Zero-Float Python / SymPy Suite
