@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
+title: "Dobrushin Uniqueness, Strong Spatial Mixing, Overlapping Block-Dynamics Spectral-Gap and Entropy-Factorization Induction, and Sharp Obstructions to Complete Analyticity"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+version: "1.0.0"
+date-released: "2026-12-17"
+license: "MIT"
+url: "https://airr.science/papers/ARR-2026-7APPCT8GM198ERNP/"
+repository-code: "https://github.com/lluiseriksson/dobrushin-ssm-block-mixing-v2"
+identifiers:
+  - type: other
+    value: "ARR-2026-7APPCT8GM198ERNP"

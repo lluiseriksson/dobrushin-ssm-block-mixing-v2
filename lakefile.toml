@@ -1,0 +1,40 @@
+name = "dobrushin-ssm-block-mixing-v2"
+version = "2.0.0"
+defaultTargets = [
+  "DobrushinCore",
+  "SpatialMixingThermodynamicLimit",
+  "BlockDynamicsSpectralGap",
+  "CompleteAnalyticityObstructions",
+  "V1AdjudicationAndSynthesis",
+  "AuditAxioms"
+]
+
+[[lean_lib]]
+name = "DobrushinCore"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SpatialMixingThermodynamicLimit"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "BlockDynamicsSpectralGap"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "CompleteAnalyticityObstructions"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "V1AdjudicationAndSynthesis"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]

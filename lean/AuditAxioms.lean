@@ -1,0 +1,91 @@
+import DobrushinCore
+import SpatialMixingThermodynamicLimit
+import BlockDynamicsSpectralGap
+import CompleteAnalyticityObstructions
+import V1AdjudicationAndSynthesis
+
+/-!
+# AuditAxioms
+
+Machine-checked axiom audit of all 66 headline theorems across the five
+standalone zero-Mathlib Lean 4.36.0 modules of `ARR-2026-7APPCT8GM198ERNP` v2.
+Every theorem must depend strictly on axioms within
+`[propext, Classical.choice, Quot.sound]` (zero `sorryAx`, zero `ofReduceBool`,
+zero `trustCompiler`, zero `native_decide`).
+-/
+
+-- Module 1: DobrushinCore (14 headline theorems)
+#print axioms DobrushinSSMV2.matPow_nonneg
+#print axioms DobrushinSSMV2.rowSum_matMul_le
+#print axioms DobrushinSSMV2.rowSum_matPow_le
+#print axioms DobrushinSSMV2.dobrushin_l1_left_contraction
+#print axioms DobrushinSSMV2.dobrushin_iterate_ineq
+#print axioms DobrushinSSMV2.dobrushin_finite_horizon_bound
+#print axioms DobrushinSSMV2.dobrushin_linf_contraction
+#print axioms DobrushinSSMV2.dobrushin_uniqueness_zero_mismatch
+#print axioms DobrushinSSMV2.dobrushin_neumann_inverse_rowsum
+#print axioms DobrushinSSMV2.dobrushin_inverse_unique
+#print axioms DobrushinSSMV2.dobrushin_observable_tv_contraction
+#print axioms DobrushinSSMV2.tv_oscillation_expectation_bound
+#print axioms DobrushinSSMV2.telescoping_path_oscillation_bound
+#print axioms DobrushinSSMV2.coupling_expectation_oscillation_bound
+
+-- Module 2: SpatialMixingThermodynamicLimit (13 headline theorems)
+#print axioms DobrushinSSMV2.weighted_matrix_nonneg
+#print axioms DobrushinSSMV2.weighted_pow_entry_le
+#print axioms DobrushinSSMV2.weighted_dobrushin_resolvent_rowsum
+#print axioms DobrushinSSMV2.weighted_dobrushin_pointwise_decay
+#print axioms DobrushinSSMV2.weighted_dobrushin_boundary_sum_decay
+#print axioms DobrushinSSMV2.ssm_tv_region_boundary_decay
+#print axioms DobrushinSSMV2.finite_range_dobrushin_to_ssm
+#print axioms DobrushinSSMV2.ssm_subvolume_pinning_stability
+#print axioms DobrushinSSMV2.thermodynamic_limit_cauchy_rate
+#print axioms DobrushinSSMV2.thermodynamic_limit_boundary_uniqueness
+#print axioms DobrushinSSMV2.ssm_connected_covariance_decay
+#print axioms DobrushinSSMV2.dobrushin_window_degradation_bound
+#print axioms DobrushinSSMV2.chain4_exact_green_matrix
+
+-- Module 3: BlockDynamicsSpectralGap (14 headline theorems)
+#print axioms DobrushinSSMV2.projection_pythagoras
+#print axioms DobrushinSSMV2.projection_cross_bound
+#print axioms DobrushinSSMV2.two_block_projection_sum_bound
+#print axioms DobrushinSSMV2.two_block_variance_factorization
+#print axioms DobrushinSSMV2.two_block_spectral_gap_lower_bound
+#print axioms DobrushinSSMV2.two_block_factorization_sharpness
+#print axioms DobrushinSSMV2.two_block_entropy_factorization
+#print axioms DobrushinSSMV2.cesi_mixing_constant_identity
+#print axioms DobrushinSSMV2.weierstrass_product_lower_bound
+#print axioms DobrushinSSMV2.cmix_finite_product_uniform_bound
+#print axioms DobrushinSSMV2.geometric_ssm_uniform_lsi_induction
+#print axioms DobrushinSSMV2.doubling_scale_superexponential_dominance
+#print axioms DobrushinSSMV2.ratio_mixing_spectral_gap_comparison
+#print axioms DobrushinSSMV2.block_overlap_spectral_gap_2site_exact
+
+-- Module 4: CompleteAnalyticityObstructions (14 headline theorems)
+#print axioms DobrushinSSMV2.ising_odd_degree_dobrushin_threshold
+#print axioms DobrushinSSMV2.bethe_tree_recursion_subcritical_decay
+#print axioms DobrushinSSMV2.bethe_tree_supercritical_fixed_point
+#print axioms DobrushinSSMV2.bethe_tree_persistent_phase_coexistence
+#print axioms DobrushinSSMV2.ising_odd_even_degree_dobrushin_comparison
+#print axioms DobrushinSSMV2.decorated_tree_unpinned_positivity
+#print axioms DobrushinSSMV2.decorated_tree_unpinned_exact_lipschitz
+#print axioms DobrushinSSMV2.decorated_tree_wsm_exponential_decay
+#print axioms DobrushinSSMV2.wsm_does_not_imply_ssm_separation
+#print axioms DobrushinSSMV2.plaquette_ladder_holonomy_conservation
+#print axioms DobrushinSSMV2.plaquette_ladder_exact_boundary_shift
+#print axioms DobrushinSSMV2.plaquette_ladder_midpoint_holonomy_exact
+#print axioms DobrushinSSMV2.weak_coupling_o1_holonomy_obstruction
+#print axioms DobrushinSSMV2.noncompact_harmonic_interface_obstruction
+
+-- Module 5: V1AdjudicationAndSynthesis (11 headline theorems)
+#print axioms DobrushinSSMV2.binomial_4d_shell_sum_bound
+#print axioms DobrushinSSMV2.dobrushin_4d_exponential_threshold
+#print axioms DobrushinSSMV2.cesi_geometric_factor_tail_convergence
+#print axioms DobrushinSSMV2.v1_window_exhaustion_obstruction
+#print axioms DobrushinSSMV2.v1_law_of_total_variance_exact
+#print axioms DobrushinSSMV2.v1_pointwise_variance_inheritance_failure
+#print axioms DobrushinSSMV2.v1_remark63_time_average_variance_obstruction
+#print axioms DobrushinSSMV2.transfer_operator_clustering_implies_gap
+#print axioms DobrushinSSMV2.suN_ricci_normalization_audit
+#print axioms DobrushinSSMV2.dobrushin_ssm_block_pipeline_master
+#print axioms DobrushinSSMV2.complete_analyticity_obstruction_trichotomy
